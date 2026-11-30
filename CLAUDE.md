@@ -4156,3 +4156,16 @@ between the nav bar and the first paragraph), in `home.html`.
 → `status: null`, `year: null` → `year: 2026` (finished in 2026; the year
 is the only date known). It keeps `order: 8`, third in the list. The
 updated `assets/notes/ra-26.pdf` went out in the same push.
+
+**UPDATE — new CV pushed and the home page synced to it.** The CV
+(`assets/pritam-chandra-cv.pdf`) is the source for these changes: the
+Bhatia–Chandra preprint's line is now "Results overlap with F. Hiai (arXiv)"
+(`arxiv.org/abs/2508.20309`), replacing "In submission at Positivity"; the
+self-attention preprint lists Navin Goyal in place of Neeraj Kayal and has no
+venue line (the ICLR line is gone from the CV), so its dateline is just the
+year; the publications heading and both Contents copies say
+"Journal/Conference Publications"; the capstone thesis's 2022 TODO is
+resolved (CV: 2021–2022). Website-only wording was deliberately left alone
+where it never matched the CV (the Fast Fourier Orthogonalization
+description, the Interests line's "operator inequalities", the About text),
+as were the in-progress stars on the Real and Fourier Analysis notes.
