@@ -44,7 +44,7 @@ The input to Babai's algorithm is a vector $t \in \mathbb{R}^n$ such that the po
 
 We formally summarize the steps in Algorithm 1. The algorithm implicitly has access to the matrices $B$ and $\tilde B$.
 
-<div class="thm">
+<div class="thm algorithm">
   <span class="thm-label">Algorithm 1 &mdash; $\mathrm{NP}(n, t)$</span>
   <div class="thm-body">
     <p><strong>Require:</strong> target vector coordinates $t \in \mathbb{R}^n$<br>
@@ -139,7 +139,7 @@ Klein's variant of the Nearest Plane algorithm relies on Klein's sampler of inte
 
 We formally state this as Algorithm 2.
 
-<div class="thm">
+<div class="thm algorithm">
   <span class="thm-label">Algorithm 2 &mdash; $\mathrm{NP}^*_A(n, t)$</span>
   <div class="thm-body">
     <p><strong>Require:</strong> target vector coordinates $t \in \mathbb{R}^n$<br>

@@ -186,6 +186,9 @@ Theorem and proof boxes (write each paragraph in `<p>`):
 
 Type the end-of-proof square yourself (`$\blacksquare$`).
 
+Box text is italic, as theorem statements are. For an algorithm, open the box
+with `<div class="thm algorithm">` so its text stays upright.
+
 ### Audio
 
 Put the recording in `assets/audio/`, add these lines to the front matter:

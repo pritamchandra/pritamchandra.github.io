@@ -28,12 +28,18 @@ design decisions are in this file's git history (before December 2026).
 - Plain white page; in dark mode a warm near-black (`#171612`) with white text.
 - One serif (self-hosted Source Serif 4, unmodified, so real small caps work).
   Sans only in the small top-bar buttons.
+- Running text on posts, collections and reviews is a little roomier (1.59
+  line height) than elsewhere (1.48).
+- The top bar and side margins keep their normal size when the reader changes
+  text size (`--ui`). On blog pages the 1/ε mark is the way back to all posts.
 - Titles in lists navy, other links slate (both the original blue in dark
   mode). No underlines.
 - No rules, pills, icons or boxes. The exceptions: maths theorem boxes (one
-  plain single-line border, label inside) and tables.
+  plain single-line border, label inside; algorithms add the class
+  `algorithm` and are upright, not italic) and tables.
 - Every page uses the same grid: a 10.15rem sidebar column and a text column of
-  at most 640px, so the text starts at the same place on every page. No photo.
+  at most 640px, so the text starts at the same place on every page. Posts,
+  collections and reviews run slightly wider (half the right margin). No photo.
 - On wide screens the sidebar starts hidden. The menu button shows it and
   **nothing may move**: not the text, not the top bar. On phones the same
   element is the slide-in menu.
@@ -87,6 +93,8 @@ selectors in `main.css`.
 
 ## Traps already hit
 
+- **Long inline formulas** cannot wrap; `main.js` marks them `.katex-long` so
+  they scroll by themselves instead of widening the page.
 - **kramdown and inline math:** in bare `$...$`, kramdown eats `\# \! \{ \}`
   and may read paired `*` or `|` as emphasis or tables. Raw `<div>` blocks are
   safe. A Markdown numbered list breaks if a step contains a block element;

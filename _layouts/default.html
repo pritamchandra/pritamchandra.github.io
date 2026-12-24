@@ -17,7 +17,7 @@
     try {
       var theme = localStorage.getItem('theme');
       if (theme) root.setAttribute('data-theme', theme);
-      var size = [80, 90, 100, 110, 120, 130, 140, 150][localStorage.getItem('sizeIdx')];
+      var size = [90, 100, 110, 120, 135, 150, 165, 180][localStorage.getItem('textStep')];
       if (size) root.style.fontSize = size + '%';
     } catch (e) {}
     {% if page.layout == "home" %}

@@ -45,12 +45,13 @@
   --sans: 'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif;
   --mono: 'IBM Plex Mono', 'Courier New', monospace;
 
-  --sidebar-width: 10.15rem;
+  --sidebar-width: min(10.15rem, max(calc(var(--ui) * 10.15), 26vw));
   --column-gap: 1.25rem;
   --text-width: 640px;
   --page-width: calc(var(--text-width) + 15.4rem);
 
-  --size-step: 2;           /* default position of the text-size control (main.js) */
+  --size-step: 1;           /* default position of the text-size control (main.js) */
+  --ui: 16px;               /* the top bar's unit: one "normal" text size */
 }
 /* The dark palette appears twice: for the reader's own choice, and for the
    system setting when no choice has been made. Keep the two identical. */
@@ -122,48 +123,51 @@ a:focus:not(:focus-visible), button:focus:not(:focus-visible){ outline: none; }
   align-items: start;
   max-width: var(--page-width);
   margin: 0 auto;
-  padding: 3.6rem 4.25rem 3.6rem 1.25rem;
+  /* side margins stay put when the text size changes, like the top bar */
+  padding: 3.6rem calc(var(--ui) * 4.25) 3.6rem calc(var(--ui) * 1.25);
 }
 .page > main{ grid-column: 2; grid-row: 1; min-width: 0; max-width: var(--text-width); }
 .page-post .page, .page-book .page, .page-tag .page, .page-reading-review .page{ padding-top: 2.6rem; }
 
 /* ---- Top bar --------------------------------------------------------------- */
+/* Sized from --ui, not rem, so the text-size buttons leave the bar alone. */
 .site-nav{
   position: sticky; top: 0; z-index: 40;
   display: flex; align-items: center;
-  height: 52px; padding: 0 1.25rem;
+  height: 52px; padding: 0 calc(var(--ui) * 1.25);
   background: var(--bg);
   transition: transform .25s ease, background-color .2s ease;
 }
 .site-nav.is-hidden{ transform: translateY(-100%); }
 .site-nav-inner{
-  display: flex; align-items: center; gap: 1.1rem;
+  display: flex; align-items: center; gap: calc(var(--ui) * 1.1);
   width: 100%; max-width: var(--page-width); margin: 0 auto;
 }
-.site-name{ font-size: 1.02rem; color: var(--text); white-space: nowrap; }
+.site-name{ font-size: calc(var(--ui) * 1.02); color: var(--text); white-space: nowrap; }
+.site-name.blog-mark{ color: var(--link); }
 .site-name .short{ display: none; }
 /* the blog's mark, one over epsilon, set as a slanted fraction */
 .frac{ font-style: italic; font-size: 1.4em; white-space: nowrap; }
 .frac-n{ font-size: .72em; vertical-align: .5em; }
 .frac-d{ font-size: .88em; }
 .nav-spacer{ flex: 1 1 auto; }
-.nav-link{ font-size: .88rem; white-space: nowrap; }
-.nav-tools{ display: flex; align-items: center; gap: .5rem; }
+.nav-link{ font-size: calc(var(--ui) * .88); white-space: nowrap; }
+.nav-tools{ display: flex; align-items: center; gap: calc(var(--ui) * .5); }
 
 .nav-btn{
   appearance: none; display: inline-flex; align-items: center; justify-content: center;
-  min-width: 1.85rem; min-height: 1.85rem; padding: .32rem .65rem;
+  min-width: calc(var(--ui) * 1.85); min-height: calc(var(--ui) * 1.85); padding: calc(var(--ui) * .32) calc(var(--ui) * .65);
   border: 1px solid var(--border-strong); border-radius: 2px;
   background: var(--bg-raised); color: var(--text);
-  font-family: var(--sans); font-size: .82rem; line-height: 1; letter-spacing: .02em;
+  font-family: var(--sans); font-size: calc(var(--ui) * .82); line-height: 1; letter-spacing: .02em;
   cursor: pointer;
 }
 .nav-btn:hover{ background: var(--bg-inset); }
 .nav-btn[aria-pressed="true"]{ background: var(--bg-inset); border-color: var(--text-faint); }
-.nav-icon{ padding: .32rem; font-size: 1rem; }
+.nav-icon{ padding: calc(var(--ui) * .32); font-size: calc(var(--ui) * 1); }
 /* the text-size control: one segmented pair */
 .size-ctl{ display: flex; border: 1px solid var(--border-strong); border-radius: 2px; overflow: hidden; }
-.size-ctl .nav-btn{ min-width: 1.75rem; border: 0; border-radius: 0; }
+.size-ctl .nav-btn{ min-width: calc(var(--ui) * 1.75); border: 0; border-radius: 0; }
 .size-ctl .nav-btn + .nav-btn{ border-left: 1px solid var(--border-strong); }
 .size-ctl .nav-btn:disabled{ opacity: .35; cursor: default; background: var(--bg-raised); }
 
@@ -229,6 +233,12 @@ a:focus:not(:focus-visible), button:focus:not(:focus-visible){ outline: none; }
 .prose li:last-child{ margin-bottom: 0; }
 .prose strong{ font-weight: 700; }
 .prose em{ font-style: italic; }
+/* Posts, collections and reviews read a little looser than the rest. The
+   title block and the sign-off keep the usual spacing. */
+:is(.page-post, .page-book, .page-reading-review) .prose{ line-height: 1.59; }
+:is(.page-post, .page-book, .page-reading-review) .prose p:not(.verse):not(.chords):not(:last-child){ margin-bottom: 1.02em; }
+:is(.page-post, .page-book, .page-reading-review) .prose .entry-head,
+:is(.page-post, .page-book, .page-reading-review) .site-foot{ line-height: 1.48; }
 
 /* optional `align: justify` or `align: center` in a page's front matter;
    only running text is affected, never verse, quotes or captions */
@@ -305,7 +315,11 @@ a.work-title{ color: var(--title); }
 
 /* ---- Blog home and tag pages ----------------------------------------------- */
 .hero-art{ display: block; width: 100%; height: auto; color: var(--text-faint); }
-.prose .hero blockquote{ margin: 1.6rem 0 0; padding-left: 6em; color: var(--text-muted); }
+.hero-art use{ fill: none; stroke: currentColor; stroke-width: 1px; stroke-linecap: round; stroke-linejoin: round; }
+.hero-art .faded{ color: color-mix(in srgb, var(--text-faint) 45%, var(--bg)); }
+.hero-art .water{ color: color-mix(in srgb, var(--text-faint) 75%, var(--bg)); }
+.hero-art .against{ color: color-mix(in srgb, var(--text) 60%, var(--bg)); }
+.prose .hero blockquote{ margin: 1.6rem 0 0; padding-left: 6rem; font-size: .88em; color: var(--text-muted); }
 .prose .hero blockquote p{ margin: 0; }
 .prose .hero-links{ list-style: none; margin: 1.2rem 0 0; padding: 0; text-align: right; font-size: .74rem; }
 .prose .hero-links li{ margin: 0 0 .2em; }
@@ -323,6 +337,10 @@ a.work-title{ color: var(--title); }
 .entry.has-thumb .entry-text{ flex: 1 1 auto; min-width: 0; }
 .entry-thumb{ flex: 0 0 auto; width: 104px; aspect-ratio: 1; margin-top: .25rem; overflow: hidden; border-radius: 2px; }
 .entry-thumb img{ display: block; width: 100%; height: 100%; object-fit: cover; }
+
+/* the intro has its own row; the sidebar starts below it, a little above the first year (level with "Reading List") */
+.page-blog-home .page > .intro{ grid-column: 2; grid-row: 1; min-width: 0; max-width: var(--text-width); }
+.page-blog-home .page > main, .page-blog-home .sidebar{ grid-row: 2; }
 
 /* ---- Article header: posts, collections, reviews, tag pages ---------------- */
 .entry-head{ margin-bottom: 2em; }
@@ -374,7 +392,7 @@ a.work-title{ color: var(--title); }
 .prose .reading-count{ margin: 0 0 .9em; font-size: .8em; color: var(--grey); }
 .prose .reading-list{ list-style: none; margin: 0; padding: 0; }
 .prose .reading-row{
-  display: grid; grid-template-columns: 3.2rem minmax(0, 1fr); gap: 0 1em;
+  display: grid; grid-template-columns: calc(var(--ui) * 3.2) minmax(0, 1fr); gap: 0 1em;
   align-items: start; margin: 0 0 1.2em;
 }
 .cover-link{ display: block; }
@@ -391,11 +409,13 @@ a.work-title{ color: var(--title); }
 .katex-display{ overflow-x: auto; overflow-y: hidden; }
 .katex-display > .katex{ width: max-content; min-width: 100%; }
 .katex-display.katex-overflowing > .katex{ text-align: left; }
+.katex.katex-long{ display: inline-block; max-width: 100%; overflow-x: auto; overflow-y: hidden; vertical-align: bottom; padding-bottom: .15em; }
 .katex-display:has(.tag) .katex-html{ padding-right: 2.6em; }
 
-.thm{ margin: 1.5em 0; padding: .9em 1.2em; border: 1px solid var(--border-strong); border-radius: 2px; }
+.thm{ margin: 1.5em 0; padding: .9em calc(var(--ui) * 1.2); border: 1px solid var(--border-strong); border-radius: 2px; }
 .thm-label{ display: block; margin-bottom: .5em; font-weight: 700; font-variant-caps: small-caps; letter-spacing: .02em; }
 .thm-body{ font-style: italic; }
+.algorithm .thm-body{ font-style: normal; }
 .prose .thm-body > :last-child{ margin-bottom: 0; }
 .proof{ margin: 1.2em 0 1.6em; }
 .proof-label{ font-style: italic; }
@@ -454,21 +474,30 @@ sup[id^="fnref"]{ scroll-margin-top: 80px; }
    reserved, so nothing moves. On the home page the sections below About appear
    and disappear with it. Without JavaScript everything is simply visible. */
 @media (min-width: 700.02px){
+  /* posts, collections and reviews have a slightly wider text column than the
+     home pages: half their right margin */
+  .page-post .page, .page-book .page, .page-reading-review .page{ padding-right: calc(var(--ui) * 2.125); }
+  .page-post .page > main, .page-book .page > main, .page-reading-review .page > main{ max-width: none; }
+
   .js:not(.sidebar-open) .sidebar{ visibility: hidden; }
+  .page-blog-home .sidebar{ margin-top: 2.3rem; }
   .js:not(.sidebar-open) .page-home main > section:not(#about){ display: none; }
   .gallery-inset{ width: 80%; margin-left: auto; margin-right: auto; }
 }
 @media (max-width: 1000px){
-  .page{ padding-left: 1.875rem; }
+  .page{ padding-left: calc(var(--ui) * 1.875); }
 }
 
 /* ---- Phones ----------------------------------------------------------------- */
 @media (max-width: 700px){
   /* home, blog and tag pages start one text size down */
-  html:has(body.page-home), html:has(body.page-blog-home), html:has(body.page-tag){ font-size: 90%; --size-step: 1; }
+  html:has(body.page-home), html:has(body.page-blog-home), html:has(body.page-tag){ font-size: 90%; --size-step: 0; --ui: 14.4px; }
 
-  .page{ grid-template-columns: minmax(0, 1fr); padding-left: 2.025rem; padding-right: 2.025rem; }
+  .page{ grid-template-columns: minmax(0, 1fr); padding-left: calc(var(--ui) * 2.025); padding-right: calc(var(--ui) * 2.025); }
   .page > main{ grid-column: 1; max-width: 100%; }
+  .page-blog-home .page > .intro{ grid-column: 1; }
+  /* without JavaScript the sidebar stays in the page, above the text */
+  html:not(.js) .sidebar, html:not(.js) .page > main{ grid-row: auto; }
 
   /* the sidebar becomes a slide-in menu */
   .js .sidebar{
@@ -509,6 +538,6 @@ sup[id^="fnref"]{ scroll-margin-top: 80px; }
 @media (max-width: 480px){
   .site-name .full{ display: none; }
   .site-name .short{ display: inline; }
-  .site-nav{ padding: 0 .85rem; }
-  .site-nav-inner{ gap: .6rem; }
+  .site-nav{ padding: 0 calc(var(--ui) * .85); }
+  .site-nav-inner{ gap: calc(var(--ui) * .6); }
 }

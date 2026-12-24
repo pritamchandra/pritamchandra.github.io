@@ -35,9 +35,9 @@
   paintTheme();
 
   /* ---------- text size ---------- */
-  const SIZES = [80, 90, 100, 110, 120, 130, 140, 150]; /* percent; also in default.html */
+  const SIZES = [90, 100, 110, 120, 135, 150, 165, 180]; /* percent; also in default.html */
   const sizeIndex = () => {
-    const saved = parseInt(store.get('sizeIdx'), 10);
+    const saved = parseInt(store.get('textStep'), 10);
     if (saved >= 0 && saved < SIZES.length) return saved;
     /* nothing chosen yet: the stylesheet says where this page starts */
     return parseInt(getComputedStyle(root).getPropertyValue('--size-step'), 10);
@@ -49,7 +49,7 @@
   };
   const stepSize = (by) => {
     const i = Math.min(SIZES.length - 1, Math.max(0, sizeIndex() + by));
-    store.set('sizeIdx', i);
+    store.set('textStep', i);
     root.style.fontSize = SIZES[i] + '%';
     paintSize();
   };
@@ -254,6 +254,25 @@
       equations.forEach((equation) => observer.observe(equation));
     } else {
       window.addEventListener('resize', () => equations.forEach(markOverflow));
+    }
+
+    /* An inline formula too long for its line cannot wrap, so it scrolls by
+       itself instead of widening the page. */
+    const inline = all('.katex').filter((katex) => !katex.closest('.katex-display'));
+    const blockOf = (katex) => katex.closest('p, li, h1, h2, h3, div, .thm-label');
+    const fitInline = (katex) => {
+      const block = blockOf(katex);
+      if (!block) return;
+      katex.classList.remove('katex-long');
+      katex.classList.toggle('katex-long', katex.getBoundingClientRect().width > block.clientWidth + 1);
+    };
+    inline.forEach(fitInline);
+    if (window.ResizeObserver) {
+      const blocks = new ResizeObserver((entries) => entries.forEach((entry) =>
+        inline.filter((katex) => blockOf(katex) === entry.target).forEach(fitInline)));
+      new Set(inline.map(blockOf).filter(Boolean)).forEach((block) => blocks.observe(block));
+    } else {
+      window.addEventListener('resize', () => inline.forEach(fitInline));
     }
   }
 })();
