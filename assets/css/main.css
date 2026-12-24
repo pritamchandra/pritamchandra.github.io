@@ -491,8 +491,10 @@ sup[id^="fnref"]{ scroll-margin-top: calc(var(--bar-height) + 28px); }
 
 /* ---- Phones ----------------------------------------------------------------- */
 @media (max-width: 700px){
-  /* home, blog and tag pages start one text size down */
-  html:has(body.page-home), html:has(body.page-blog-home), html:has(body.page-tag){ font-size: 90%; --size-step: 0; --ui: 14.4px; }
+  /* Starting text size: the home page takes the third of the eight steps, blog
+     and tag pages the first. The top bar and margins stay small on all three. */
+  html:has(body.page-home){ font-size: 110%; --size-step: 2; --ui: 14.4px; }
+  html:has(body.page-blog-home), html:has(body.page-tag){ font-size: 90%; --size-step: 0; --ui: 14.4px; }
 
   .page{ grid-template-columns: minmax(0, 1fr); padding-left: calc(var(--ui) * 2.025); padding-right: calc(var(--ui) * 2.025); }
   .page > main{ grid-column: 1; max-width: 100%; }

@@ -49,7 +49,8 @@ design decisions are in this file's git history (before December 2026).
 - Home: opens with About only; the sidebar (Contents, then Links with CV first)
   and the sections appear with the menu button or the word "menu". No footer.
   Lists are numbered with the oldest as 1. On phones one section at a time,
-  About by default.
+  About by default,
+  in text two sizes up (110%).
 - Blog home: two columns; posts always visible; only the sidebar (filter,
   Timeline, Tags) hides. Fish drawing (the second fish from the left swims the
   other way), the Ezra quotation set right of centre, then "Homepage" and
