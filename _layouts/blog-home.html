@@ -1,45 +1,40 @@
 ---
 layout: default
 ---
+{%- comment -%}
+  Blog home. The sidebar (filter, timeline, tags) is hidden until the menu
+  button is pressed; the posts are always shown.
+{%- endcomment -%}
 {% include all-entries.html %}
 {% assign year_groups = all_entries | group_by_exp: "entry", "entry.date | date: '%Y'" %}
-{% assign all_tags_flat = all_entries | map: "tags" | join: "," | split: "," %}
-{% assign tag_groups = all_tags_flat | group_by_exp: "t", "t" | sort: "name" %}
-
-<div class="cluster" style="padding-top: 2.6rem;">
-  <div class="layout-3col">
-
-    <div class="col-sidebar-wrap">
-    <aside class="col-sidebar col-left sidebar-sticky">
-      <div class="post-filter" role="group" aria-label="Filter posts">
-        <button type="button" data-filter="all" aria-pressed="true">All</button>
-        <button type="button" data-filter="collection" aria-pressed="false">Collections</button>
-        <button type="button" data-filter="page" aria-pressed="false">Pages</button>
-      </div>
-      <a class="icon-link website-link" href="{{ '/' | relative_url }}">{% include icon-globe.html %}Pritam Chandra</a>
-      <a class="icon-link reading-link" href="{{ '/reading/' | relative_url }}">{% include icon-book.html %}Reading List</a>
-      <h2>Tags</h2>
-      <ul class="tag-cloud">
-        {% for g in tag_groups %}
-          <li><a href="{{ g.name | slugify | prepend: '/blog/tag/' | append: '/' | relative_url }}">{{ g.name }}</a><span class="tag-count">{{ g.items.size }}</span></li>
-        {% endfor %}
-      </ul>
-    </aside>
-
-    <aside class="col-sidebar col-right sidebar-sticky">
-      <h2>Timeline</h2>
-      <ul class="timeline">
-        {% for group in year_groups %}
-          <li><a href="#y{{ group.name }}">{{ group.name }}</a><span class="tag-count">{{ group.items.size }} posts</span></li>
-        {% endfor %}
-      </ul>
-    </aside>
+{% assign all_tags = all_entries | map: "tags" | join: "," | split: "," %}
+{% assign tag_groups = all_tags | group_by_exp: "t", "t" | sort: "name" %}
+<div class="page">
+  <aside class="sidebar" id="sidebar" aria-label="Contents">
+    {% include drawer-close.html %}
+    <h2>Contents</h2>
+    <div class="filter sidebar-small" role="group" aria-label="Filter posts">
+      <button type="button" data-filter="all" aria-pressed="true">All</button>
+      <button type="button" data-filter="collection" aria-pressed="false">Collections</button>
+      <button type="button" data-filter="page" aria-pressed="false">Pages</button>
     </div>
+    <h2>Timeline</h2>
+    <ul class="year-list sidebar-small">
+      {% for group in year_groups %}
+      <li><a href="#y{{ group.name }}">{{ group.name }}</a> <span class="count">({{ group.items.size }})</span></li>
+      {% endfor %}
+    </ul>
+    <h2>Tags</h2>
+    <ul class="tag-list sidebar-small">
+      {% for group in tag_groups %}
+      <li><a href="{{ group.name | slugify | prepend: '/blog/tag/' | append: '/' | relative_url }}">{{ group.name }}</a> <span class="count">({{ group.items.size }})</span></li>
+      {% endfor %}
+    </ul>
+  </aside>
 
-    <main class="col-content prose" id="main">
-
-      <div class="hero">
-        <svg class="hero-line-art" viewBox="0 0 640 100" role="img" aria-label="Line drawing of a small school of fish swimming along a stream, with one fish turned to swim against the current">
+  <main class="prose" id="main">
+    <div class="hero">
+      <svg class="hero-art" viewBox="0 0 640 100" role="img" aria-label="Line drawing of a small school of fish swimming along a stream, with one fish turned to swim against the current">
           <path d="M0,58 Q80,45 160,58 T320,58 T480,58 T640,58" fill="none" stroke="currentColor" stroke-width="1" opacity="0.45"/>
 
           <!-- four fish swimming with the current (facing left, unflipped) -->
@@ -75,31 +70,27 @@ layout: default
             <circle cx="15" cy="12" r="1.7" fill="currentColor"/>
           </g>
         </svg>
-        <blockquote>
+      <blockquote>
           <p>&ldquo;But many of the priests and Levites and chief of the fathers, that had seen the first house, when the foundation of this house was laid before their eyes, wept with a loud voice; the people could not discern the noise of the shout of joy from the noise of the weeping of the people, and the noise was heard afar off.&rdquo;</p>
           <cite>Ezra 3:12&dash;13</cite>
         </blockquote>
-      </div>
+    </div>
+    <ul class="hero-links">
+      <li><a href="{{ '/' | relative_url }}">Homepage</a></li>
+      <li><a href="{{ '/reading/' | relative_url }}">Reading List</a></li>
+    </ul>
 
-      {% for group in year_groups %}
-        <h2 class="year-divider" id="y{{ group.name }}">{{ group.name }}</h2>
+    {% for group in year_groups %}
+    <section class="year" id="y{{ group.name }}">
+      <h2>{{ group.name }}</h2>
+      <ul class="entry-list">
         {% for entry in group.items %}
-          {% assign kind = "page" %}
-          {% if entry.layout == "book" %}{% assign kind = "collection" %}{% endif %}
-          <article class="post-entry{% if entry.thumbnail %} has-thumb{% endif %}" data-kind="{{ kind }}">
-            <div class="post-entry-text">
-              <h2><a href="{{ entry.url | relative_url }}">{{ entry.title }}</a></h2>
-              <p class="entry-meta"><span class="entry-kind">{% if kind == "collection" %}Collection{% else %}Page{% endif %}</span><span class="tags">{% for t in entry.tags %}<a class="tag" href="{{ t | slugify | prepend: '/blog/tag/' | append: '/' | relative_url }}">{{ t }}</a>{% endfor %}</span> &middot; {{ entry.date | date: "%b %Y" }}</p>
-              {% if entry.preview %}<p class="entry-preview">{{ entry.preview }}</p>{% endif %}
-            </div>
-            {% if entry.thumbnail %}<a class="post-thumb" href="{{ entry.url | relative_url }}" tabindex="-1" aria-hidden="true"><img src="{{ entry.thumbnail | relative_url }}" alt="" loading="lazy"></a>{% endif %}
-          </article>
-          {% unless forloop.last %}<hr class="rule">{% endunless %}
+        {% include entry.html entry=entry %}
         {% endfor %}
-      {% endfor %}
+      </ul>
+    </section>
+    {% endfor %}
 
-      {% include footer.html %}
-    </main>
-
-  </div>
+    {% include footer.html %}
+  </main>
 </div>

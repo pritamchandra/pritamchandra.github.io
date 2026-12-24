@@ -1,0 +1,3 @@
+{%- comment -%} "2026 · Venue name", or just the year when there is no text. {%- endcomment -%}
+{%- assign line_text = include.text | markdownify | strip | remove: '<p>' | remove: '</p>' -%}
+<span class="year">{{ include.year }}</span>{% if line_text != "" %}<span class="dot"> &middot; </span>{{ line_text }}{% endif %}

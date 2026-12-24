@@ -1,3 +1,6 @@
-# Academic Service, shown on the portfolio page.
+# Academic Service, shown on the home page. `title` is linked to `link`;
+# `description` (Markdown allowed) follows the year.
 - year: 2026
-  description: "Two reviews for the journal <em>[Linear Algebra and its Applications](https://www.sciencedirect.com/journal/linear-algebra-and-its-applications)</em>; contribution acknowledged in the published article."
+  title: "Linear Algebra and its Applications"
+  link: "https://www.sciencedirect.com/journal/linear-algebra-and-its-applications"
+  description: "Two reviews for the journal; contribution acknowledged in the published article."

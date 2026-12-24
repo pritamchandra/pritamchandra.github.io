@@ -1,16 +1,13 @@
 # Select Lecture Notes, shown on the portfolio page, grouped by institution.
 # Each group is a heading (italic, above its list) plus its notes. To add a
-# second institution, copy a whole "- institution:" block below the first;
-# a light rule is drawn between groups automatically.
+# second institution, copy a whole "- institution:" block below the first.
+# Keep each group's notes newest first: they are numbered from the bottom.
 # Set `in_progress: true` on a note to put a * after its title.
 - institution: "During Teaching Fellowship at Ashoka University"
   notes:
     - year: 2026
       title: "Probability and Statistics"
       link: "assets/notes/prob-stat-26.pdf"
-    - year: 2025
-      title: "Matrix Analysis"
-      link: "assets/notes/lama-25.pdf"
     - year: 2026
       title: "Real Analysis"
       in_progress: true
@@ -19,3 +16,6 @@
       title: "Fourier Analysis"
       in_progress: true
       link: "assets/notes/fs-26.pdf"
+    - year: 2025
+      title: "Matrix Analysis"
+      link: "assets/notes/lama-25.pdf"

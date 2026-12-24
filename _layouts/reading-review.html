@@ -1,14 +1,12 @@
 ---
 layout: default
 ---
-<div class="cluster" style="padding-top: 2.6rem;">
-  <main class="prose" style="max-width: var(--content-width); margin: 0 auto;" id="main">
-
+<div class="page">
+  <main class="prose" id="main">
     <header class="entry-head">
       <h1>{{ page.title }}</h1>
-      <p class="entry-meta">{{ page.author }}{% if page.year %} &middot; finished {{ page.year }}{% endif %}</p>
-      <div class="tags"><a class="tag" href="{{ page.goodreads }}">Goodreads</a></div>
-      <hr class="rule" style="margin-top:1em;">
+      <div class="meta-line">{{ page.author }}{% if page.goodreads %} &middot; <a href="{{ page.goodreads }}">Goodreads</a>{% endif %}</div>
+      {% if page.year %}<div class="post-date">finished {{ page.year }}</div>{% endif %}
     </header>
 
     {{ content }}

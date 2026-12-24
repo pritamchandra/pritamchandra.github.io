@@ -1,7 +1,5 @@
-# Social / external links shown in the portfolio's right sidebar (and its
-# drawer copy). Google Scholar is real. GitHub, ORCID, and Letterboxd are
-# filled in. YouTube is still pending — add the channel URL when you have
-# it and it'll appear automatically, no other file needs to change.
+# The links under "Links" in the home page's sidebar, after CV and Blog.
+# A blank or null value hides that link.
 scholar: "https://scholar.google.com/citations?user=uywPPLAAAAAJ&hl=en"
 github: "https://github.com/pritamchandra"
 orcid: "https://orcid.org/0009-0009-2976-9386"

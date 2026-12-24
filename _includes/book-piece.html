@@ -1,0 +1,23 @@
+{%- comment -%}
+  One piece of a collection. `number` is what is printed above the title;
+  `level` is the heading level (3 inside a chapter, 2 otherwise).
+{%- endcomment -%}
+{%- assign piece = include.piece -%}
+<section class="piece" id="{{ piece.slug }}">
+  {% if piece.epigraph %}
+  <div class="epigraph">
+    {{ piece.epigraph.text | markdownify }}
+    <cite>{{ piece.epigraph.cite }}</cite>
+  </div>
+  {% endif %}
+  <header class="piece-head">
+    <span class="piece-num">{{ include.number }}</span>
+    <h{{ include.level }}>{{ piece.title }}</h{{ include.level }}>
+    {% if piece.subtitle %}<p class="piece-subtitle">{{ piece.subtitle }}</p>{% endif %}
+    {% if piece.date %}<span class="piece-date">{{ piece.date | date: "%b %Y" }}</span>{% endif %}
+  </header>
+  {{ piece.content }}
+  {% if piece.gloss %}<p class="piece-gloss">{{ piece.gloss }}</p>{% endif %}
+  {% assign piece_url = page.url | absolute_url | append: "#" | append: piece.slug %}
+  {% include share-link.html url=piece_url %}
+</section>

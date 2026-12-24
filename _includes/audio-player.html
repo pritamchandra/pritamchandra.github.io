@@ -1,7 +1,11 @@
-{% comment %}
-  Native <audio> player, boxed — no custom player, per CLAUDE.md §4.
-  Usage: {% include audio-player.html src=page.audio duration=page.audio_duration instruments=page.audio_instruments caption=page.audio_caption %}
-{% endcomment %}
+{%- comment -%}
+  The browser's own audio player. Usage (see EDITING-GUIDE.md):
+  include audio-player.html src=page.audio_src duration=... instruments=... caption=...
+  It appears only once the recording is actually in the repository, so a
+  song can be posted before its file is added.
+{%- endcomment -%}
+{%- assign recording = site.static_files | where: "path", include.src | first -%}
+{% if recording %}
 <div class="player">
   <div class="player-label"><span>Recording</span>{% if include.duration or include.instruments %}<span>{% if include.duration %}{{ include.duration }}{% endif %}{% if include.duration and include.instruments %} &middot; {% endif %}{% if include.instruments %}{{ include.instruments }}{% endif %}</span>{% endif %}</div>
   <audio controls preload="none">
@@ -10,3 +14,4 @@
   </audio>
   <p class="player-caption">{% if include.caption %}{{ include.caption }} {% endif %}<code>{{ include.src }}</code></p>
 </div>
+{% endif %}

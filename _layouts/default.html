@@ -3,41 +3,43 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>{% if page.layout == "home" %}Pritam Chandra — Mathematics{% else %}{{ page.title | strip_html }} — Pritam Chandra{% endif %}</title>
-<meta name="description" content="{{ page.description }}">
+<title>{% if page.layout == "home" %}{{ page.title }}{% else %}{{ page.title | strip_html }} — {{ site.title }}{% endif %}</title>
+<meta name="description" content="{{ page.description | escape }}">
 <link rel="preload" href="{{ '/assets/fonts/SourceSerif4Variable-Roman.ttf.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{ '/assets/vendor/katex/katex.min.css' | relative_url }}">
 <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
-{% if page.layout == "home" %}
-{% comment %}
-  Phones only: the home page shows one section at a time (see main.css,
-  "Home page on phones"). This runs in <head> so the right section is
-  already chosen before the first paint — no flash of the whole page.
-{% endcomment %}
 <script>
-(function(){ try {
-  var d = document.documentElement;
-  if (window.matchMedia('(max-width: 700px)').matches){
-    d.classList.add('tabs-on');
-    var h = location.hash.slice(1);
-    d.setAttribute('data-tab', ['about','publications','preprints','teaching','notes','service'].indexOf(h) > -1 ? h : 'about');
-  }
-} catch(e){} })();
+  /* Runs before the page is drawn, so there is no flash of the wrong theme,
+     text size or section. */
+  (function () {
+    var root = document.documentElement;
+    root.classList.add('js');
+    try {
+      var theme = localStorage.getItem('theme');
+      if (theme) root.setAttribute('data-theme', theme);
+      var size = [80, 90, 100, 110, 120, 130, 140, 150][localStorage.getItem('sizeIdx')];
+      if (size) root.style.fontSize = size + '%';
+    } catch (e) {}
+    {% if page.layout == "home" %}
+    /* A link to a section opens it: as its own view on phones, with the
+       sidebar on wider screens. */
+    var section = /^#(publications|preprints|teaching|notes|service)$/.exec(location.hash);
+    root.setAttribute('data-tab', section ? section[1] : 'about');
+    if (section) root.classList.add('sidebar-open');
+    {% endif %}
+  })();
 </script>
-{% endif %}
 </head>
-<body{% if page.layout == "home" %} class="page-home"{% elsif page.layout == "blog-home" %} class="page-blog-home"{% elsif page.layout == "post" %} class="page-post"{% elsif page.layout == "book" %} class="page-book"{% elsif page.layout == "tag" %} class="page-tag"{% endif %}>
+<body class="page-{{ page.layout }}">
 <a class="skip-link" href="#main">Skip to content</a>
-<div class="drawer-scrim" data-action="close-drawer"></div>
 {% include nav.html %}
-{% include drawer.html %}
 {{ content }}
-{% comment %}
-  Verse text for the .verse-ref hover/tap popups (see CLAUDE.md and
-  _data/bible_verses.yml) — emitted on every page since it's small and
-  main.js already no-ops on pages with no .verse-ref elements, same
-  pattern as its other page-specific features.
-{% endcomment %}
+<div class="drawer-scrim" data-action="close-drawer"></div>
+{% if content contains 'verse-ref' %}
 <script type="application/json" id="bible-verses-data">{{ site.data.bible_verses | jsonify }}</script>
-<script src="{{ '/assets/js/main.js' | relative_url }}"></script>
+{% endif %}
+<script src="{{ '/assets/vendor/katex/katex.min.js' | relative_url }}" defer></script>
+<script src="{{ '/assets/vendor/katex/contrib/auto-render.min.js' | relative_url }}" defer></script>
+<script src="{{ '/assets/js/main.js' | relative_url }}" defer></script>
 </body>
 </html>

@@ -1,0 +1,11 @@
+{%- comment -%}
+  Sets `chapters` (from _data/books/<slug>-chapters.yml, or nothing) and
+  `pieces` for this collection: dated pieces first, newest first, then
+  undated ones by `order`. Used by both the contents list and the page.
+{%- endcomment -%}
+{%- assign chapters_key = page.book_slug | append: "-chapters" -%}
+{%- assign chapters = site.data.books[chapters_key].chapters -%}
+{%- assign all_pieces = site.books | where: "book", page.book_slug -%}
+{%- assign dated = all_pieces | where_exp: "p", "p.date" | sort: "date" | reverse -%}
+{%- assign undated = all_pieces | where_exp: "p", "p.date == nil" | sort: "order" -%}
+{%- assign pieces = dated | concat: undated -%}

@@ -1,100 +1,54 @@
 ---
 layout: default
 ---
-<div class="cluster" style="padding-top: 2.6rem;">
-  <div class="layout-2col">
+{%- comment -%}
+  A collection: every piece on one page, with the contents in the sidebar.
+  Pieces are grouped into chapters when the collection has a chapters file.
+{%- endcomment -%}
+{% include book-data.html %}
+<div class="page">
+  <aside class="sidebar" id="sidebar" aria-label="Contents">
+    {% include drawer-close.html %}
+    <h2>Contents</h2>
+    {% include book-toc.html %}
+  </aside>
 
-    <aside class="col-sidebar col-left sidebar-sticky">
-      <h2>Contents</h2>
-      {% assign book_slug = page.book_slug %}
-      {% include book-toc.html %}
-    </aside>
+  <main class="prose{% if page.align == 'justify' or page.align == 'center' %} align-{{ page.align }}{% endif %}" id="main">
+    <header class="entry-head">
+      <h1>{{ page.book_title }}</h1>
+      {% if page.subtitle %}<div class="subtitle">{{ page.subtitle | markdownify }}</div>{% endif %}
+      {% assign url = page.url | absolute_url %}
+      {% include meta-line.html kind="Collection" tags=page.tags url=url %}
+    </header>
 
-    <main class="col-content prose{% if page.align == 'justify' or page.align == 'center' %} align-{{ page.align }}{% endif %}" id="main">
-      {% assign book_url = page.url | absolute_url %}
-      <header class="entry-head">
-        <h1>{{ page.book_title }}</h1>
-        {% if page.subtitle %}<div class="entry-meta">{{ page.subtitle | markdownify }}</div>{% endif %}
-        <div class="tags">{% for t in page.tags %}<a class="tag" href="{{ t | slugify | prepend: '/blog/tag/' | append: '/' | relative_url }}">{{ t }}</a>{% endfor %}{% include share-button.html url=book_url %}</div>
-        <hr class="rule" style="margin-top:1em;">
-      </header>
+    {% if page.note %}<div class="intro-note">{{ page.note | markdownify }}</div>{% endif %}
 
-      {% if page.note %}<div class="book-note">{{ page.note | markdownify }}</div>{% endif %}
+    {{ content }}
 
-      {{ content }}
+    {% if chapters %}
+      {% for chapter in chapters %}
+        {% assign chapter_number = forloop.index %}
+        {% assign chapter_pieces = pieces | where: "chapter", chapter.number %}
+        <section class="chapter" id="{{ chapter.id }}">
+          <header class="chapter-head">
+            <span class="chapter-num">{{ chapter_number }}</span>
+            <h2>{{ chapter.title }}</h2>
+          </header>
+          {% if chapter.intro %}<div class="chapter-intro">{{ chapter.intro | markdownify }}</div>{% endif %}
+          {% for piece in chapter_pieces %}
+            {% assign number = chapter_number | append: "." | append: piece.chapter_order %}
+            {% include book-piece.html piece=piece number=number level=3 %}
+            {% unless forloop.last %}<div class="piece-gap"></div>{% endunless %}
+          {% endfor %}
+        </section>
+      {% endfor %}
+    {% else %}
+      {% for piece in pieces %}
+        {% include book-piece.html piece=piece number=forloop.index level=2 %}
+        {% unless forloop.last %}<div class="piece-gap"></div>{% endunless %}
+      {% endfor %}
+    {% endif %}
 
-      {% assign chapters_data_key = page.book_slug | append: "-chapters" %}
-      {% assign chapters_data = site.data.books[chapters_data_key].chapters %}
-      {% comment %}
-        Pieces with a real date sort newest-first by that date; pieces
-        with no date keep the plain manual `order` convention and are
-        appended after the dated ones — see CLAUDE.md's UPDATE on this.
-      {% endcomment %}
-      {% assign subchapters_all = site.books | where: "book", page.book_slug %}
-      {% assign subchapters_dated = subchapters_all | where_exp: "s", "s.date" | sort: "date" | reverse %}
-      {% assign subchapters_undated = subchapters_all | where_exp: "s", "s.date == nil" | sort: "order" %}
-      {% assign subchapters = subchapters_dated | concat: subchapters_undated %}
-      {% if chapters_data %}
-        {% for ch in chapters_data %}
-          {% assign chapter_num = forloop.index %}
-          {% assign ch_subs = subchapters | where: "chapter", ch.number %}
-          <section class="chapter" id="{{ ch.id }}">
-            <header class="chapter-head">
-              <span class="chapter-num">{{ chapter_num }}</span>
-              <h2>{{ ch.title }}</h2>
-            </header>
-            {% if ch.intro %}<div class="chapter-intro">{{ ch.intro | markdownify }}</div>{% endif %}
-
-            {% for sub in ch_subs %}
-              {% assign sub_url = book_url | append: "#" | append: sub.slug %}
-              <section class="subchapter" id="{{ sub.slug }}">
-                {% if sub.epigraph %}
-                <div class="epigraph">
-                  {{ sub.epigraph.text | markdownify }}
-                  <cite>{{ sub.epigraph.cite }}</cite>
-                </div>
-                {% endif %}
-                <header class="subchapter-head">
-                  <span class="subchapter-num">{{ chapter_num }}.{{ sub.chapter_order }}</span>
-                  <h3>{{ sub.title }}</h3>
-                  {% if sub.subtitle %}<p class="subchapter-subtitle">{{ sub.subtitle }}</p>{% endif %}
-                  {% if sub.date %}<span class="subchapter-date">{{ sub.date | date: "%b %Y" }}</span>{% endif %}
-                </header>
-                {{ sub.content }}
-                {% if sub.gloss %}<p class="chapter-gloss">{{ sub.gloss }}</p>{% endif %}
-                {% include share-button.html url=sub_url variant="plain" %}
-              </section>
-              {% unless forloop.last %}<hr class="rule chapter-divider">{% endunless %}
-            {% endfor %}
-          </section>
-        {% endfor %}
-      {% else %}
-        {% comment %} No chapters — every piece stands on its own, flat, numbered 1, 2, 3... {% endcomment %}
-        {% for sub in subchapters %}
-          {% assign sub_url = book_url | append: "#" | append: sub.slug %}
-          <section class="subchapter" id="{{ sub.slug }}">
-            {% if sub.epigraph %}
-            <div class="epigraph">
-              {{ sub.epigraph.text | markdownify }}
-              <cite>{{ sub.epigraph.cite }}</cite>
-            </div>
-            {% endif %}
-            <header class="subchapter-head">
-              <span class="subchapter-num">{{ forloop.index }}</span>
-              <h2>{{ sub.title }}</h2>
-              {% if sub.subtitle %}<p class="subchapter-subtitle">{{ sub.subtitle }}</p>{% endif %}
-              {% if sub.date %}<span class="subchapter-date">{{ sub.date | date: "%b %Y" }}</span>{% endif %}
-            </header>
-            {{ sub.content }}
-            {% if sub.gloss %}<p class="chapter-gloss">{{ sub.gloss }}</p>{% endif %}
-            {% include share-button.html url=sub_url variant="plain" %}
-          </section>
-          {% unless forloop.last %}<hr class="rule chapter-divider">{% endunless %}
-        {% endfor %}
-      {% endif %}
-
-      {% include footer.html %}
-    </main>
-
-  </div>
+    {% include footer.html %}
+  </main>
 </div>

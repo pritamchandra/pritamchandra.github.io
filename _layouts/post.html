@@ -1,19 +1,17 @@
 ---
 layout: default
 ---
-<div class="cluster" style="padding-top: 2.6rem;">
-  <main class="prose{% if page.align == 'justify' or page.align == 'center' %} align-{{ page.align }}{% endif %}" style="max-width: var(--content-width); margin: 0 auto;" id="main">
-
+<div class="page">
+  <main class="prose{% if page.align == 'justify' or page.align == 'center' %} align-{{ page.align }}{% endif %}" id="main">
     <header class="entry-head">
-      {% assign share_url = page.url | absolute_url %}
       <h1>{{ page.title }}</h1>
-      {% if page.subtitle %}<div class="entry-meta">{{ page.subtitle | markdownify }}</div>{% endif %}
-      <p class="entry-meta">{{ page.date | date: "%b %Y" }}</p>
-      <div class="tags">{% for t in page.tags %}<a class="tag" href="{{ t | slugify | prepend: '/blog/tag/' | append: '/' | relative_url }}">{{ t }}</a>{% endfor %}{% include share-button.html url=share_url %}</div>
-      <hr class="rule" style="margin-top:1em;">
+      {% if page.subtitle %}<div class="subtitle">{{ page.subtitle | markdownify }}</div>{% endif %}
+      {% assign url = page.url | absolute_url %}
+      {% include meta-line.html kind="Page" tags=page.tags url=url %}
+      <div class="post-date">{{ page.date | date: "%b %Y" }}</div>
     </header>
 
-    {% if page.note %}<div class="book-note">{{ page.note | markdownify }}</div>{% endif %}
+    {% if page.note %}<div class="intro-note">{{ page.note | markdownify }}</div>{% endif %}
 
     {{ content }}
 

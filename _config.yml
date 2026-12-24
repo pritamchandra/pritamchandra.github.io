@@ -52,7 +52,7 @@ defaults:
       layout: "reading-review"
 
 exclude:
-  - mockups/
+  - assets/vendor/katex/README.md
   - CLAUDE.md
   - EDITING-GUIDE.md
   - README.md

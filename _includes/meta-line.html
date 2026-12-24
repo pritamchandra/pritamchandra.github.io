@@ -1,0 +1,2 @@
+{%- comment -%} Under a title: "Page" or "Collection", tags, share. {%- endcomment -%}
+<div class="meta-line"><span class="kind">{{ include.kind }}</span>{% if include.tags.size > 0 %} &middot; {% include tag-links.html tags=include.tags %}{% endif %} &middot; {% include share-link.html url=include.url %}</div>

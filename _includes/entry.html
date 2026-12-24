@@ -1,0 +1,15 @@
+{%- comment -%}
+  One entry in a list of posts and collections (blog home and tag pages).
+  `thumbnail:` in the post or collection front matter adds a small picture.
+{%- endcomment -%}
+{%- assign entry = include.entry -%}
+{%- assign kind = "page" -%}
+{%- if entry.layout == "book" -%}{%- assign kind = "collection" -%}{%- endif -%}
+<li class="entry{% if entry.thumbnail %} has-thumb{% endif %}" data-kind="{{ kind }}">
+  <div class="entry-text">
+    <a class="entry-title" href="{{ entry.url | relative_url }}">{{ entry.title }}</a>
+    <div class="meta-line"><span class="kind">{{ kind | capitalize }}</span>{% if entry.tags.size > 0 %} &middot; {% include tag-links.html tags=entry.tags %}{% endif %}</div>
+    <div class="entry-summary">{{ entry.date | date: "%b %Y" }}{% if entry.preview %} &middot; {{ entry.preview }}{% endif %}</div>
+  </div>
+  {% if entry.thumbnail %}<a class="entry-thumb" href="{{ entry.url | relative_url }}" tabindex="-1" aria-hidden="true"><img src="{{ entry.thumbnail | relative_url }}" alt="" loading="lazy"></a>{% endif %}
+</li>

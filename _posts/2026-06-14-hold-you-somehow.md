@@ -36,5 +36,4 @@ Hazy skies and heavy eyes &mdash; we won&rsquo;t withstand.</p>
   <span class="lyrics-tag">Chorus</span>
   <p class="verse">I just wanna hold you baby, I just wanna hold you now.
 I just wanna hold you baby, hold you somehow!</p>
-
-
+</div>

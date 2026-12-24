@@ -1,0 +1,14 @@
+{%- comment -%}
+  Publications and preprints: numbered so that the oldest is 1 (the data
+  files are newest first). `authors` and `venue` accept Markdown.
+{%- endcomment -%}
+<ul class="work-list">
+  {% for work in include.items %}
+  <li>
+    <span class="work-num">{{ forloop.rindex }}</span>
+    <div>{% if work.link %}<a class="work-title" href="{% if work.link contains '://' %}{{ work.link }}{% else %}{{ work.link | relative_url }}{% endif %}">{{ work.title }}</a>{% else %}<span class="work-title">{{ work.title }}</span>{% endif %}</div>
+    <div class="work-people">{{ work.authors | markdownify | strip | remove: '<p>' | remove: '</p>' }}</div>
+    <div class="work-line">{% include year-line.html year=work.year text=work.venue %}</div>
+  </li>
+  {% endfor %}
+</ul>

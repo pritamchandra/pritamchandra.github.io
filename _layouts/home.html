@@ -1,143 +1,91 @@
 ---
 layout: default
 ---
-<div class="cluster" style="padding-top: 3.6rem; padding-bottom: 3.6rem;">
-  <div class="layout-3col">
-
-    <div class="col-sidebar-wrap">
-    <aside class="col-sidebar col-left sidebar-sticky">
-      {% include side-id.html %}
-      <h2>Contents</h2>
-      <nav class="toc">
-        <ul style="list-style:none;padding:0;margin:0 0 2rem;">
-          <li style="margin-bottom:.55em;"><a href="#about">About</a></li>
-          <li style="margin-bottom:.55em;"><a href="#publications">Journal/Conference Publications</a></li>
-          <li style="margin-bottom:.55em;"><a href="#preprints">Preprints &amp; Working Papers</a></li>
-          <li style="margin-bottom:.55em;"><a href="#teaching">Teaching Experience</a></li>
-          <li style="margin-bottom:.55em;"><a href="#notes">Notes</a></li>
-          <li style="margin-bottom:.55em;"><a href="#service">Academic Service</a></li>
-        </ul>
-      </nav>
-      <a class="tag resume-link" href="{{ '/assets/pritam-chandra-cv.pdf' | relative_url }}">{% include icon-resume.html %}Resume</a>
-      <h2>Interests</h2>
-      <p style="font-size:.86rem; color:var(--text-muted); line-height:1.6;">matrix analysis &middot; operator inequalities &middot; machine learning theory &middot; post-quantum cryptography </p>
-    </aside>
-
-    <aside class="col-sidebar col-right sidebar-sticky">
-      {% assign author_photo = site.static_files | where: "path", "/assets/img/author-photo.jpg" | first %}
-      {% if author_photo %}
-        <img class="portrait" src="{{ '/assets/img/author-photo.jpg' | relative_url }}" alt="Photograph of Pritam Chandra">
-      {% else %}
-        <div class="portrait" aria-hidden="true">PC</div>
-        <p class="portrait-cap">Photograph &mdash; replace with <code>/assets/img/author-photo.jpg</code></p>
-      {% endif %}
-      <h2>Elsewhere</h2>
-      <a class="tag resume-link" href="{{ '/blog/' | relative_url }}">{% include icon-blog.html %}Blog</a>
-      <ul class="link-list">
-        <li><a href="{{ site.data.social.scholar }}">Google Scholar</a></li>
-        {% if site.data.social.github %}<li><a href="{{ site.data.social.github }}">GitHub</a></li>{% endif %}
-        {% if site.data.social.orcid %}<li><a href="{{ site.data.social.orcid }}">ORCID</a></li>{% endif %}
-        <li><a href="{{ '/reading/' | relative_url }}">Reading List</a></li>
-        {% if site.data.social.letterboxd %}<li><a href="{{ site.data.social.letterboxd }}">Letterboxd</a></li>{% endif %}
-        {% if site.data.social.youtube %}<li><a href="{{ site.data.social.youtube }}">YouTube</a></li>{% endif %}
+{%- comment -%}
+  Home page. The sidebar (Contents and Links) is hidden until the menu
+  button is pressed; until then only About shows. To add a section, add it
+  here and also to the list of section names in default.html's head script
+  and in main.css ("one section at a time").
+{%- endcomment -%}
+<div class="page">
+  <aside class="sidebar" id="sidebar" aria-label="Contents">
+    {% include drawer-close.html %}
+    <h2>Contents</h2>
+    <nav class="toc">
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#publications">Journal/Conference Publications</a></li>
+        <li><a href="#preprints">Preprints &amp; Working Papers</a></li>
+        <li><a href="#teaching">Teaching Experience</a></li>
+        <li><a href="#notes">Notes</a></li>
+        <li><a href="#service">Academic Service</a></li>
       </ul>
-    </aside>
-    </div>
+    </nav>
+    <h2 class="links-heading">Links</h2>
+    <ul class="link-list">
+      {% assign social = site.data.social %}
+      <li><a href="{{ '/assets/pritam-chandra-cv.pdf' | relative_url }}">CV</a></li>
+      <li><a href="{{ '/blog/' | relative_url }}">Blog</a></li>
+      <li><a href="{{ social.scholar }}">Google Scholar</a></li>
+      {% if social.github %}<li><a href="{{ social.github }}">GitHub</a></li>{% endif %}
+      {% if social.orcid %}<li><a href="{{ social.orcid }}">ORCID</a></li>{% endif %}
+      <li><a href="{{ '/reading/' | relative_url }}">Reading List</a></li>
+      {% if social.letterboxd %}<li><a href="{{ social.letterboxd }}">Letterboxd</a></li>{% endif %}
+      {% if social.youtube %}<li><a href="{{ social.youtube }}">YouTube</a></li>{% endif %}
+    </ul>
+  </aside>
 
-    <main class="col-content prose" id="main">
-      <h1 class="visually-hidden">Pritam Chandra</h1>
+  <main class="prose" id="main">
+    <h1 class="visually-hidden">Pritam Chandra</h1>
 
-      <section id="about">
-        {{ content }}
-        <p class="menu-hint">Publications, notes and more are in the menu.</p>
-      </section>
+    <section id="about">
+      {{ content }}
+    </section>
 
-      <section id="publications">
-        <h2>Select Journal/Conference Publications</h2>
-        <ul class="pub-list numbered">
-          {% for pub in site.data.publications %}
+    <section id="publications">
+      <h2>Select Journal/Conference Publications</h2>
+      {% include work-list.html items=site.data.publications %}
+    </section>
+
+    <section id="preprints">
+      <h2>Select Preprints and Working Papers</h2>
+      {% include work-list.html items=site.data.preprints %}
+    </section>
+
+    <section id="teaching">
+      <h2>Teaching Experience</h2>
+      {% capture teaching %}{% include teaching-description.md %}{% endcapture %}
+      {{ teaching | markdownify }}
+    </section>
+
+    <section id="notes">
+      <h2>Select Lecture Notes</h2>
+      {% for group in site.data.notes %}
+      <section class="note-group">
+        <h3 class="note-inst"><em>{{ group.institution }}</em></h3>
+        <ul class="work-list">
+          {% for note in group.notes %}
           <li>
-            <div>
-              <div class="title-line"><span class="pub-num">{{ forloop.rindex }}.</span>{% if pub.link %}<a class="pub-title" href="{% if pub.link contains 'http' %}{{ pub.link }}{% else %}{{ pub.link | relative_url }}{% endif %}">{{ pub.title }}</a>{% else %}<span class="pub-title">{{ pub.title }}</span>{% endif %}</div>
-              <div class="pub-authors">{{ pub.authors | markdownify }}</div>
-              <div class="pub-venue">{% include dateline.html year=pub.year text=pub.venue %}</div>
-            </div>
-          </li>
-          {% endfor %}
-        </ul>
-        <!-- <p class="pub-note">Full list on <a href="{{ site.data.social.scholar }}">Google Scholar</a>.</p> -->
-      </section>
-
-      <section id="preprints">
-        <h2>Select Preprints and Working Papers</h2>
-        <ul class="pub-list numbered">
-          {% for pub in site.data.preprints %}
-          <li>
-            <div>
-              <div class="title-line"><span class="pub-num">{{ forloop.rindex }}.</span>{% if pub.link %}<a class="pub-title" href="{% if pub.link contains 'http' %}{{ pub.link }}{% else %}{{ pub.link | relative_url }}{% endif %}">{{ pub.title }}</a>{% else %}<span class="pub-title">{{ pub.title }}</span>{% endif %}</div>
-              <div class="pub-authors">{{ pub.authors | markdownify }}</div>
-              <div class="pub-venue">{% include dateline.html year=pub.year text=pub.venue %}</div>
-            </div>
-          </li>
-          {% endfor %}
-        </ul>
-      </section>
-
-      <section id="teaching">
-        <h2>Teaching Experience</h2>
-        {% comment %}
-          Was a data-driven table (_data/teaching.yml + the .teaching-table
-          markup below) — commented out rather than deleted since that's a
-          reusable pattern worth keeping around for elsewhere on the site.
-          Replaced for now with a plain-text description, edited directly
-          in _includes/teaching-description.md (see EDITING-GUIDE.md §2).
-        {% endcomment %}
-        {% comment %}
-        <table class="teaching-table">
-          <thead>
-            <tr><th class="col-year">Year</th><th>Course</th><th>Instructor</th></tr>
-          </thead>
-          <tbody>
-            {% for t in site.data.teaching %}
-            <tr><td class="col-year">{{ t.year }}</td><td>{{ t.course }}</td><td>{{ t.instructor }}</td></tr>
-            {% endfor %}
-          </tbody>
-        </table>
-        {% endcomment %}
-        {% capture teaching_text %}{% include teaching-description.md %}{% endcapture %}
-        {{ teaching_text | markdownify }}
-      </section>
-
-      <section id="notes">
-        <h2>Select Lecture Notes</h2>
-        {% comment %} Grouped by institution — see _data/notes.yml. {% endcomment %}
-        <div class="note-groups">
-          {% for g in site.data.notes %}
-          <section class="note-group">
-            <h3 class="note-inst"><em>{{ g.institution }}</em></h3>
-            <ul class="note-list">
-              {% for n in g.notes %}
-              <li><span class="note-meta">{{ n.year }}</span>{% if n.link %}<a class="pub-title" href="{% if n.link contains 'http' %}{{ n.link }}{% else %}{{ n.link | relative_url }}{% endif %}">{{ n.title }}</a>{% else %}<span class="pub-title">{{ n.title }}</span>{% endif %}{% if n.in_progress %}<span class="note-star">*</span>{% endif %}</li>
-              {% endfor %}
-            </ul>
-          </section>
-          {% endfor %}
-        </div>
-      </section>
-
-      <section id="service">
-        <h2>Academic Service</h2>
-        <ul class="service-list">
-          {% for s in site.data.service %}
-          <li>
-            <div style="margin:0;">{% include dateline.html year=s.year text=s.description %}</div>
+            <span class="work-num">{{ forloop.rindex }}</span>
+            <div>{% if note.link %}<a class="work-title" href="{% if note.link contains '://' %}{{ note.link }}{% else %}{{ note.link | relative_url }}{% endif %}">{{ note.title }}</a>{% else %}<span class="work-title">{{ note.title }}</span>{% endif %}{% if note.in_progress %}<span class="note-star">*</span>{% endif %} <span>({{ note.year }})</span></div>
           </li>
           {% endfor %}
         </ul>
       </section>
+      {% endfor %}
+    </section>
 
-      {% comment %} No footer on the home page (removed at Pritam's request). {% endcomment %}
-    </main>
-
-  </div>
+    <section id="service">
+      <h2>Academic Service</h2>
+      <ul class="work-list">
+        {% for item in site.data.service %}
+        <li>
+          <span class="work-num">{{ forloop.rindex }}</span>
+          <div>{% if item.link %}<a class="work-title" href="{{ item.link }}">{{ item.title }}</a>{% else %}<span class="work-title">{{ item.title }}</span>{% endif %}</div>
+          <div class="work-line">{% include year-line.html year=item.year text=item.description %}</div>
+        </li>
+        {% endfor %}
+      </ul>
+    </section>
+  </main>
 </div>
