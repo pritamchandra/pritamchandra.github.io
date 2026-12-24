@@ -52,6 +52,7 @@
 
   --size-step: 1;           /* default position of the text-size control (main.js) */
   --ui: 16px;               /* the top bar's unit: one "normal" text size */
+  --bar-height: 62px;       /* top bar, including the room above its buttons */
 }
 /* The dark palette appears twice: for the reader's own choice, and for the
    system setting when no choice has been made. Keep the two identical. */
@@ -134,7 +135,7 @@ a:focus:not(:focus-visible), button:focus:not(:focus-visible){ outline: none; }
 .site-nav{
   position: sticky; top: 0; z-index: 40;
   display: flex; align-items: center;
-  height: 52px; padding: 0 calc(var(--ui) * 1.25);
+  height: var(--bar-height); padding: 10px calc(var(--ui) * 1.25) 0;
   background: var(--bg);
   transition: transform .25s ease, background-color .2s ease;
 }
@@ -144,7 +145,7 @@ a:focus:not(:focus-visible), button:focus:not(:focus-visible){ outline: none; }
   width: 100%; max-width: var(--page-width); margin: 0 auto;
 }
 .site-name{ font-size: calc(var(--ui) * 1.02); color: var(--text); white-space: nowrap; }
-.site-name.blog-mark{ color: var(--link); }
+.site-name.site-back{ color: var(--link); }
 .site-name .short{ display: none; }
 /* the blog's mark, one over epsilon, set as a slanted fraction */
 .frac{ font-style: italic; font-size: 1.4em; white-space: nowrap; }
@@ -177,7 +178,7 @@ a:focus:not(:focus-visible), button:focus:not(:focus-visible){ outline: none; }
    menu (see the responsive blocks at the end). */
 .sidebar{
   grid-column: 1; grid-row: 1; min-width: 0;
-  position: sticky; top: 72px; max-height: calc(100vh - 90px); overflow-y: auto;
+  position: sticky; top: calc(var(--bar-height) + 20px); max-height: calc(100vh - var(--bar-height) - 38px); overflow-y: auto;
   scrollbar-width: none;
   font-size: .88rem; line-height: 1.25;
 }
@@ -289,7 +290,7 @@ td:last-child, th:last-child{ padding-right: 0; }
 /* ---- Home -------------------------------------------------------------------
    The whole column is justified; section titles are not. */
 .page-home main{ text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
-.page-home main > section{ scroll-margin-top: 72px; }
+.page-home main > section{ scroll-margin-top: calc(var(--bar-height) + 20px); }
 .page-home main h2{ line-height: 1.3; }
 
 /* numbered lists: publications, preprints, notes, service */
@@ -323,7 +324,7 @@ a.work-title{ color: var(--title); }
 .prose .hero blockquote p{ margin: 0; }
 .prose .hero-links{ list-style: none; margin: 1.2rem 0 0; padding: 0; text-align: right; font-size: .74rem; }
 .prose .hero-links li{ margin: 0 0 .2em; }
-.year{ scroll-margin-top: 72px; }
+.year{ scroll-margin-top: calc(var(--bar-height) + 20px); }
 
 .prose .entry-list{ list-style: none; margin: 0; padding: 0; }
 .prose .entry{ margin: 0 0 1.2em; }
@@ -364,11 +365,11 @@ a.work-title{ color: var(--title); }
 .site-foot{ margin-top: 3rem; text-align: right; font-size: .88rem; color: var(--text-muted); }
 
 /* ---- Collections ------------------------------------------------------------ */
-.chapter{ margin: 0 0 1rem; scroll-margin-top: 80px; }
+.chapter{ margin: 0 0 1rem; scroll-margin-top: calc(var(--bar-height) + 28px); }
 .chapter + .chapter{ margin-top: 3.6em; }
 .chapter-head{ margin-bottom: 1rem; }
 .chapter-intro{ margin: .6em 0 2.4em; font-size: .88em; color: var(--grey); }
-.piece{ margin: 2.6em 0 1rem; scroll-margin-top: 80px; }
+.piece{ margin: 2.6em 0 1rem; scroll-margin-top: calc(var(--bar-height) + 28px); }
 .piece:first-of-type{ margin-top: 0; }
 .piece-gap{ height: 2.6em; }
 .piece-head{ margin-bottom: 1.4rem; }
@@ -457,14 +458,14 @@ a.work-title{ color: var(--title); }
 .ref-link{ font-size: .9em; }
 .references{ margin: 2.4em 0; }
 .prose .references ol{ list-style: none; counter-reset: refs; margin: 0; padding: 0; font-size: .92em; }
-.prose .references li{ position: relative; counter-increment: refs; margin-bottom: .7em; padding-left: 2.2em; scroll-margin-top: 80px; }
+.prose .references li{ position: relative; counter-increment: refs; margin-bottom: .7em; padding-left: 2.2em; scroll-margin-top: calc(var(--bar-height) + 28px); }
 .references li::before{ content: "[" counter(refs) "]"; position: absolute; left: 0; font-size: .82em; color: var(--text-muted); }
 .footnotes{ margin-top: 3em; padding-top: 1.5em; font-size: .84rem; color: var(--text-muted); }
 .prose .footnotes ol{ margin: 0; }
-.prose .footnotes li{ margin-bottom: .6em; scroll-margin-top: 80px; }
+.prose .footnotes li{ margin-bottom: .6em; scroll-margin-top: calc(var(--bar-height) + 28px); }
 .prose .footnotes p{ display: inline; margin: 0; }
 .reversefootnote{ margin-left: .3em; }
-sup[id^="fnref"]{ scroll-margin-top: 80px; }
+sup[id^="fnref"]{ scroll-margin-top: calc(var(--bar-height) + 28px); }
 .callout{ margin: 1.5em 0; }
 .callout-title{ margin-bottom: .5em; font-weight: 700; font-variant-caps: small-caps; }
 .callout-body > :last-child{ margin-bottom: 0; }
@@ -538,6 +539,6 @@ sup[id^="fnref"]{ scroll-margin-top: 80px; }
 @media (max-width: 480px){
   .site-name .full{ display: none; }
   .site-name .short{ display: inline; }
-  .site-nav{ padding: 0 calc(var(--ui) * .85); }
+  .site-nav{ padding-left: calc(var(--ui) * .85); padding-right: calc(var(--ui) * .85); }
   .site-nav-inner{ gap: calc(var(--ui) * .6); }
 }

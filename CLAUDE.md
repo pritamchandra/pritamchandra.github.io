@@ -32,6 +32,7 @@ design decisions are in this file's git history (before December 2026).
   line height) than elsewhere (1.48).
 - The top bar and side margins keep their normal size when the reader changes
   text size (`--ui`). On blog pages the 1/ε mark is the way back to all posts.
+  The name or mark is link-coloured only where it leads somewhere else.
 - Titles in lists navy, other links slate (both the original blue in dark
   mode). No underlines.
 - No rules, pills, icons or boxes. The exceptions: maths theorem boxes (one
@@ -93,6 +94,9 @@ selectors in `main.css`.
 
 ## Traps already hit
 
+- **Saved stylesheets:** GitHub Pages lets browsers keep files for ten
+  minutes, so a new page can meet an old `main.css` and look wrecked.
+  `default.html` adds the build time to the CSS and JS addresses; keep it.
 - **Long inline formulas** cannot wrap; `main.js` marks them `.katex-long` so
   they scroll by themselves instead of widening the page.
 - **kramdown and inline math:** in bare `$...$`, kramdown eats `\# \! \{ \}`
