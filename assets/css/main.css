@@ -482,8 +482,8 @@ sup[id^="fnref"]{ scroll-margin-top: calc(var(--bar-height) + 28px); }
   .page-post .page, .page-book .page, .page-reading-review .page{ padding-right: calc(var(--ui) * 2.125); }
   .page-post .page > main, .page-book .page > main, .page-reading-review .page > main{ max-width: none; }
 
-  /* the blog home starts at the fourth of the eight text sizes */
-  html:has(body.page-blog-home){ font-size: 120%; --size-step: 3; }
+  /* the two home pages start at the fourth of the eight text sizes */
+  html:has(body.page-home), html:has(body.page-blog-home){ font-size: 120%; --size-step: 3; }
 
   .js:not(.sidebar-open) .sidebar{ visibility: hidden; }
   .page-blog-home .sidebar{ margin-top: 2.3rem; }
