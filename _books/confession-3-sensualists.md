@@ -28,7 +28,7 @@ keep my sleep.
 one careless fall
 and neither truth nor awareness
 can unstick
-the sticky antics of flesh ––
+the sticky antics of flesh —
 barring my will,
 my flesh sticks to all.
 

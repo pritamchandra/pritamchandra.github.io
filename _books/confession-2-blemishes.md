@@ -42,7 +42,7 @@ with cracks
 and blemishes
 
 I got blemishes 
-in every joy ––
+in every joy —
 the arrest of awareness
 and a blemish of pride.
 in each deed

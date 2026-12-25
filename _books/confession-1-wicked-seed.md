@@ -37,7 +37,7 @@ like a fire without flame.
 I have lost my name,
 my hope
 and my home.
-But the word just came ––
+But the word just came —
 there is a death without death
 that bears life, 
 again.
