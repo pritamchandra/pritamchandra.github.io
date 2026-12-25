@@ -45,10 +45,12 @@
   --sans: 'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif;
   --mono: 'IBM Plex Mono', 'Courier New', monospace;
 
-  --sidebar-width: min(10.15rem, max(calc(var(--ui) * 10.15), 26vw));
-  --column-gap: 1.25rem;
+  /* columns are measured in --ui, not rem: changing the text size changes the
+     text only, and pages that start at different sizes still line up */
+  --sidebar-width: calc(var(--ui) * 10.15);
+  --column-gap: calc(var(--ui) * 1.25);
   --text-width: 640px;
-  --page-width: calc(var(--text-width) + 15.4rem);
+  --page-width: calc(var(--text-width) + var(--ui) * 15.4);
 
   --size-step: 1;           /* default position of the text-size control (main.js) */
   --ui: 16px;               /* the top bar's unit: one "normal" text size */
@@ -480,6 +482,9 @@ sup[id^="fnref"]{ scroll-margin-top: calc(var(--bar-height) + 28px); }
   .page-post .page, .page-book .page, .page-reading-review .page{ padding-right: calc(var(--ui) * 2.125); }
   .page-post .page > main, .page-book .page > main, .page-reading-review .page > main{ max-width: none; }
 
+  /* the blog home starts at the fourth of the eight text sizes */
+  html:has(body.page-blog-home){ font-size: 120%; --size-step: 3; }
+
   .js:not(.sidebar-open) .sidebar{ visibility: hidden; }
   .page-blog-home .sidebar{ margin-top: 2.3rem; }
   .js:not(.sidebar-open) .page-home main > section:not(#about){ display: none; }
@@ -491,10 +496,10 @@ sup[id^="fnref"]{ scroll-margin-top: calc(var(--bar-height) + 28px); }
 
 /* ---- Phones ----------------------------------------------------------------- */
 @media (max-width: 700px){
-  /* Starting text size: the home page takes the third of the eight steps, blog
-     and tag pages the first. The top bar and margins stay small on all three. */
-  html:has(body.page-home){ font-size: 110%; --size-step: 2; --ui: 14.4px; }
-  html:has(body.page-blog-home), html:has(body.page-tag){ font-size: 90%; --size-step: 0; --ui: 14.4px; }
+  /* Starting text size: the two home pages take the third of the eight steps,
+     tag pages the first. The top bar and margins stay small on all three. */
+  html:has(body.page-home), html:has(body.page-blog-home){ font-size: 110%; --size-step: 2; --ui: 14.4px; }
+  html:has(body.page-tag){ font-size: 90%; --size-step: 0; --ui: 14.4px; }
 
   .page{ grid-template-columns: minmax(0, 1fr); padding-left: calc(var(--ui) * 2.025); padding-right: calc(var(--ui) * 2.025); }
   .page > main{ grid-column: 1; max-width: 100%; }

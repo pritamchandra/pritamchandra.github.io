@@ -30,8 +30,8 @@ design decisions are in this file's git history (before December 2026).
   Sans only in the small top-bar buttons.
 - Running text on posts, collections and reviews is a little roomier (1.59
   line height) than elsewhere (1.48).
-- The top bar and side margins keep their normal size when the reader changes
-  text size (`--ui`). On blog pages the 1/ε mark is the way back to all posts.
+- The top bar, margins and columns keep their normal size when the reader
+  changes text size (`--ui`); only the text grows. On blog pages the 1/ε mark is the way back to all posts.
   The name or mark is link-coloured only where it leads somewhere else.
 - Titles in lists navy, other links slate (both the original blue in dark
   mode). No underlines.
@@ -54,7 +54,8 @@ design decisions are in this file's git history (before December 2026).
 - Blog home: two columns; posts always visible; only the sidebar (filter,
   Timeline, Tags) hides. Fish drawing (the second fish from the left swims the
   other way), the Ezra quotation set right of centre, then "Homepage" and
-  "Reading List". Entries are not numbered.
+  "Reading List". Entries are not numbered. Text starts at 120% on wide
+  screens and 110% on phones.
 - Other pages end with *Jesu Juva* (no copyright line).
 
 ## Layout of the code
