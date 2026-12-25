@@ -15,7 +15,7 @@ A colorless beach, your handiwork,
 is on the canvas,
 stunned,
 less bleak still than
-the evening sun.
+this evening's sun.
 Sleep would not ease your frown lines.
 And to your tired breaths
 I time mine —
