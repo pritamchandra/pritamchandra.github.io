@@ -5,7 +5,7 @@ description: "Encounters in the real world."
 book_slug: from-the-journal
 book_title: "From the journal"
 subtitle: 
-tags: [Faith, Realism, Prose, Journal]
+tags: [Faith, Prose, Journal]
 align: justify
 date: 2026-10-01 12:00:00 +0530
 note: |

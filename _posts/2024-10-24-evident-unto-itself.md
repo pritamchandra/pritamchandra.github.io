@@ -2,7 +2,7 @@
 title: "Evident unto Itself"
 description: "A testimony on estrangement, anxiety, and finding hope."
 date: 2024-10-24
-tags: [Testimony, Journal]
+tags: [Journal]
 align: justify
 preview: "A small aspect of why I am a Christian."
 ---

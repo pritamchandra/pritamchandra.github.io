@@ -2,7 +2,7 @@
 title: "There may be rain"
 description: "A short poem."
 date: 2023-04-01
-tags: [Poetry, Realism]
+tags: [Poetry]
 preview: "No delight to embrace when a frown&rsquo;s on her face"
 ---
 <p class="verse">

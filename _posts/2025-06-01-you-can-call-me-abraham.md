@@ -2,7 +2,7 @@
 title: "You Can Call Me Abraham"
 description: "On names, idolatry, and Epaphroditus."
 date: 2025-06-01
-tags: [Faith, Theological-fiction]
+tags: [Faith, Fiction]
 align: justify
 preview: "What about Christians with pagan names?"
 ---

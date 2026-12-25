@@ -2,7 +2,7 @@
 title: "The Anthropic Principle"
 description: "A short piece of prose."
 date: 2023-01-14
-tags: [Prose, Realism]
+tags: [Prose]
 align: justify
 preview: "Since we are who we are, it is what it is."
 ---

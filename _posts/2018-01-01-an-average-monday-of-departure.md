@@ -2,7 +2,7 @@
 title: "An Average Monday of Departure"
 description: "A short piece of prose."
 date: 2018-01-01
-tags: [Prose, Realism]
+tags: [Prose]
 align: justify
 preview: "Housewives of Indian small towns."
 ---
