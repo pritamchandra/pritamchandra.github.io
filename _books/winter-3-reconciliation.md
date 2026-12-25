@@ -18,7 +18,7 @@ less bleak still than
 the evening sun.
 Sleep would not ease your frown lines.
 And to your tired breaths
-I time mine ––
+I time mine —
 a flicker of being
 one.
 
