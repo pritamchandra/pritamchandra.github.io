@@ -43,7 +43,8 @@ design decisions are in this file's git history (before December 2026).
   plain single-line border, label inside; algorithms add the class
   `algorithm` and are upright, not italic) and tables.
 - Every page uses the same grid: a 10.15rem sidebar column and a text column of
-  at most 640px, so the text starts at the same place on every page. Posts,
+  at most 640px. The home page alone has a wider gap between the two (double
+  the visible space elsewhere), so its page is that much wider. Posts,
   collections and reviews run slightly wider (half the right margin). No photo.
 - On wide screens the sidebar starts hidden. The menu button shows it and
   **nothing may move**: not the text, not the top bar. On phones the same

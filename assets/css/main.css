@@ -50,7 +50,6 @@
   --sidebar-width: calc(var(--ui) * 10.15);
   --column-gap: calc(var(--ui) * 1.25);
   --text-width: 640px;
-  --page-width: calc(var(--text-width) + var(--ui) * 15.4);
 
   --size-step: 1;           /* default position of the text-size control (main.js) */
   --ui: 16px;               /* one "normal" text size: margins and columns */
@@ -116,6 +115,12 @@ a:focus:not(:focus-visible), button:focus:not(:focus-visible){ outline: none; }
   padding: .6em 1em; font-family: var(--sans); font-size: .85rem;
 }
 .skip-link:focus{ left: 1rem; top: .5rem; }
+
+/* the page is as wide as the text column plus the sidebar and margins; set on
+   body so that a page with a wider gap between the columns grows to match */
+body{ --page-width: calc(var(--text-width) + var(--ui) * 14.15 + var(--column-gap)); }
+/* the home page has twice the space between the sidebar and the text */
+body.page-home{ --column-gap: calc(var(--ui) * 2.7); }
 
 /* ---- Page grid -------------------------------------------------------------
    Every page uses the same two columns, so the text starts at the same place
