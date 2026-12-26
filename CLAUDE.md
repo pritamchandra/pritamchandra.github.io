@@ -81,6 +81,9 @@ design decisions are in this file's git history (before December 2026).
   `book-toc` / `book-piece`, `meta-line` / `tag-links` / `share-link`, `nav`,
   `drawer-close`, `footer`, `audio-player`.
 - Each sidebar is written once, in its layout. There is no separate drawer.
+- Site icon: `favicon.ico`, `assets/img/favicon.svg` and
+  `assets/img/apple-touch-icon.png` are the 1/ε mark, drawn from the italic
+  font's outlines. Redraw them if the mark changes.
 
 Adding a home-page section means: `home.html` (section and Contents link), the
 name list in `default.html`'s head script, and the "one section at a time"
