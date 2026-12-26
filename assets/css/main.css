@@ -162,10 +162,10 @@ a:focus:not(:focus-visible), button:focus:not(:focus-visible){ outline: none; }
   appearance: none; display: inline-flex; align-items: center; justify-content: center;
   min-width: calc(var(--ui) * 1.85); min-height: calc(var(--ui) * 1.85); padding: calc(var(--ui) * .32) calc(var(--ui) * .65);
   border: 0; background: none; color: var(--text);
-  font-family: var(--sans); font-size: calc(var(--ui) * .82); line-height: 1; letter-spacing: .02em;
+  font-family: var(--sans); font-size: calc(var(--ui) * 1.05); line-height: 1; letter-spacing: .02em;
   cursor: pointer;
 }
-.nav-icon{ padding: calc(var(--ui) * .32); font-size: calc(var(--ui) * 1); }
+.nav-icon{ padding: calc(var(--ui) * .32); font-size: calc(var(--ui) * 1.25); }
 /* the menu symbol sits low in its font: lift it level with the name, or with
    the higher-set one over epsilon mark on blog pages */
 .menu-symbol{ position: relative; top: calc(var(--ui) * -.156); }
