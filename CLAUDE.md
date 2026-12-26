@@ -27,7 +27,9 @@ design decisions are in this file's git history (before December 2026).
 
 - Plain white page; in dark mode a warm near-black (`#171612`) with white text.
 - One serif (self-hosted Source Serif 4, unmodified, so real small caps work).
-  Sans only in the small top-bar buttons.
+  Sans only in the small top-bar buttons, which are bare symbols with no
+  border or background; the menu symbol is raised to sit level with the name
+  or the 1/ε mark.
 - Running text on posts, collections and reviews is a little roomier (1.59
   line height) than elsewhere (1.48).
 - The top bar, margins and columns keep their normal size when the reader

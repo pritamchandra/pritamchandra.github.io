@@ -15,7 +15,7 @@
 {%- capture mark -%}<span class="frac" role="img" aria-label="one over epsilon"><span class="frac-n">1</span><span class="frac-slash">&frasl;</span><span class="frac-d">&epsilon;</span></span>{%- endcapture -%}
 <nav class="site-nav" aria-label="Site">
   <div class="site-nav-inner">
-    {% if has_sidebar %}<button type="button" class="nav-btn nav-icon" data-action="toggle-sidebar" aria-controls="sidebar" aria-pressed="false" title="Show or hide the sidebar">&#9776;</button>{% endif %}
+    {% if has_sidebar %}<button type="button" class="nav-btn nav-icon" data-action="toggle-sidebar" aria-controls="sidebar" aria-pressed="false" title="Show or hide the sidebar"><span class="menu-symbol">&#9776;</span></button>{% endif %}
     {% if show_name %}<a class="site-name{% if page.layout != "home" %} site-back{% endif %}" href="{{ '/' | relative_url }}"><span class="full">Pritam Chandra</span><span class="short">PC</span></a>
     {% elsif page.layout == "blog-home" %}<span class="site-name">{{ mark }}</span>
     {% else %}<a class="site-name site-back" href="{{ '/blog/' | relative_url }}" title="All posts" aria-label="All posts">{{ mark }}</a>{% endif %}

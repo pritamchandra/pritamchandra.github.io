@@ -157,22 +157,23 @@ a:focus:not(:focus-visible), button:focus:not(:focus-visible){ outline: none; }
 .nav-link{ font-size: calc(var(--ui) * .88); white-space: nowrap; }
 .nav-tools{ display: flex; align-items: center; gap: calc(var(--ui) * .5); }
 
+/* the buttons are bare symbols: no border and no background box */
 .nav-btn{
   appearance: none; display: inline-flex; align-items: center; justify-content: center;
   min-width: calc(var(--ui) * 1.85); min-height: calc(var(--ui) * 1.85); padding: calc(var(--ui) * .32) calc(var(--ui) * .65);
-  border: 1px solid var(--border-strong); border-radius: 2px;
-  background: var(--bg-raised); color: var(--text);
+  border: 0; background: none; color: var(--text);
   font-family: var(--sans); font-size: calc(var(--ui) * .82); line-height: 1; letter-spacing: .02em;
   cursor: pointer;
 }
-.nav-btn:hover{ background: var(--bg-inset); }
-.nav-btn[aria-pressed="true"]{ background: var(--bg-inset); border-color: var(--text-faint); }
 .nav-icon{ padding: calc(var(--ui) * .32); font-size: calc(var(--ui) * 1); }
-/* the text-size control: one segmented pair */
-.size-ctl{ display: flex; border: 1px solid var(--border-strong); border-radius: 2px; overflow: hidden; }
-.size-ctl .nav-btn{ min-width: calc(var(--ui) * 1.75); border: 0; border-radius: 0; }
-.size-ctl .nav-btn + .nav-btn{ border-left: 1px solid var(--border-strong); }
-.size-ctl .nav-btn:disabled{ opacity: .35; cursor: default; background: var(--bg-raised); }
+/* the menu symbol sits low in its font: lift it level with the name, or with
+   the higher-set one over epsilon mark on blog pages */
+.menu-symbol{ position: relative; top: calc(var(--ui) * -.156); }
+.page-blog-home .menu-symbol, .page-book .menu-symbol{ top: calc(var(--ui) * -.23); }
+/* the text-size control: the two signs side by side */
+.size-ctl{ display: flex; }
+.size-ctl .nav-btn{ min-width: calc(var(--ui) * 1.75); }
+.size-ctl .nav-btn:disabled{ opacity: .35; cursor: default; }
 
 /* ---- Sidebar ---------------------------------------------------------------
    One element per page. On wide screens it is a sticky left column that the
