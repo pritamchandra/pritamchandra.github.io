@@ -8,7 +8,7 @@
 
    Contents: fonts, colours, base, page grid, top bar, sidebar, running text,
    home, blog and tag lists, article header, collections, reading list, maths,
-   song and media, small parts, then the two responsive blocks.
+   song and media, small parts, then the responsive blocks.
    ========================================================================== */
 
 /* ---- Fonts ----------------------------------------------------------------
@@ -123,8 +123,9 @@ body{ --page-width: calc(var(--text-width) + var(--ui) * 14.15 + var(--column-ga
 body.page-home{ --column-gap: calc(var(--ui) * 2.7); }
 
 /* ---- Page grid -------------------------------------------------------------
-   Every page uses the same two columns, so the text starts at the same place
-   everywhere, whether or not the page has a sidebar. */
+   Every page uses the same two columns, whether or not it has a sidebar. The
+   text starts at the same place on all of them except the home page, which
+   has the wider gap above. */
 .page{
   display: grid;
   grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
@@ -205,7 +206,7 @@ body.page-home{ --column-gap: calc(var(--ui) * 2.7); }
   appearance: none; border: 0; padding: 0; background: none;
   font: inherit; color: var(--link); cursor: pointer;
 }
-.sidebar button[aria-pressed="true"], .sidebar .filter button[aria-pressed="true"]{ color: var(--text); }
+.sidebar button[aria-pressed="true"]{ color: var(--text); }
 .sidebar-small{ font-size: .74rem; }
 .count{ color: var(--grey); }
 .drawer-close{ display: none; }
@@ -459,7 +460,7 @@ a.work-title{ color: var(--title); }
 .prose figcaption{ margin-top: .5em; font-size: .8em; color: var(--grey); }
 .prose .gallery-full figcaption{ text-align: center; }
 
-/* ---- Small parts: verse popups, references, footnotes, callouts ------------ */
+/* ---- Small parts: verse popups, references, footnotes ---------------------- */
 .verse-ref{ cursor: pointer; }
 .verse-popup{
   position: absolute; z-index: 60; max-width: 260px; padding: .6em .8em;
@@ -477,9 +478,6 @@ a.work-title{ color: var(--title); }
 .prose .footnotes p{ display: inline; margin: 0; }
 .reversefootnote{ margin-left: .3em; }
 sup[id^="fnref"]{ scroll-margin-top: calc(var(--bar-height) + 28px); }
-.callout{ margin: 1.5em 0; }
-.callout-title{ margin-bottom: .5em; font-weight: 700; font-variant-caps: small-caps; }
-.callout-body > :last-child{ margin-bottom: 0; }
 
 /* ---- Wide screens -----------------------------------------------------------
    The sidebar starts hidden and the menu button shows it. Its column is always
@@ -505,11 +503,11 @@ sup[id^="fnref"]{ scroll-margin-top: calc(var(--bar-height) + 28px); }
 
 /* ---- Phones ----------------------------------------------------------------- */
 @media (max-width: 700px){
-  /* Starting text size: the two home pages take the third of the eight steps,
-     tag pages the first. The margins stay small on all three. */
   /* at the largest text sizes the bar stops growing, so that it still fits
      (and again below, where the name shortens to initials) */
   :root{ --bar-em: min(1rem, 4.2vw); }
+  /* Starting text size: the two home pages take the third of the eight steps,
+     tag pages the first. The margins stay small on all three. */
   html:has(body.page-home), html:has(body.page-blog-home){ font-size: 110%; --size-step: 2; --ui: 14.4px; }
   html:has(body.page-tag){ font-size: 90%; --size-step: 0; --ui: 14.4px; }
 

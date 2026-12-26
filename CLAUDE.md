@@ -14,7 +14,8 @@ design decisions are in this file's git history (before December 2026).
   KaTeX are served from the repository.
 - Build with **`jekyll _3.10.0_ build`** (GitHub Pages' version). The default
   `jekyll` on this machine is 4.x, which gives undated collection pieces
-  today's date and reorders them.
+  today's date and reorders them. If the shell can't find `jekyll`, run it
+  through `zsh -ic "..."`, which loads the Ruby set in `~/.zshrc`.
 - `timezone: Asia/Kolkata` is set so a post dated "today" isn't skipped by
   GitHub's UTC servers.
 - Never invent personal facts (dates, years, links, lyrics, chords). Leave a
@@ -74,9 +75,11 @@ design decisions are in this file's git history (before December 2026).
   applies saved theme/size and the home section before first paint.
 - `_layouts/`: `home`, `blog-home`, `book` (collections), `post`, `tag`,
   `reading`, `reading-review`.
-- `_includes/`: `entry` (list item on blog home and tag pages), `work-list` and
-  `year-line` (home lists), `book-data` / `book-toc` / `book-piece`,
-  `meta-line` / `tag-links` / `share-link`, `nav`, `footer`, `audio-player`.
+- `_includes/`: `entry` (list item on blog home and tag pages), `all-entries`
+  (the posts-and-collections list behind them), `work-list` and `year-line`
+  (home lists), `teaching-description.md` (Pritam's text), `book-data` /
+  `book-toc` / `book-piece`, `meta-line` / `tag-links` / `share-link`, `nav`,
+  `drawer-close`, `footer`, `audio-player`.
 - Each sidebar is written once, in its layout. There is no separate drawer.
 
 Adding a home-page section means: `home.html` (section and Contents link), the
