@@ -12,8 +12,8 @@ gloss:
 <p class="verse">As you sleep, my love, I keep
 a vigil,
 like the waves on your canvas, bleak
-and stunned.
-Bleak also is the afternoon sun.
+and stunned;
+bleak also is the afternoon sun.
 Sleep would not ease
 your frown lines.
 And to your tired breaths

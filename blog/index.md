@@ -1,5 +1,5 @@
 ---
 layout: blog-home
-title: "Blog"
+title: "one over epsilon"
 description: "Writing on mathematics, music, film, and faith."
 ---
