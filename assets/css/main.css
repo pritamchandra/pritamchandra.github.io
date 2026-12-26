@@ -53,8 +53,9 @@
   --page-width: calc(var(--text-width) + var(--ui) * 15.4);
 
   --size-step: 1;           /* default position of the text-size control (main.js) */
-  --ui: 16px;               /* the top bar's unit: one "normal" text size */
-  --bar-height: 62px;       /* top bar, including the room above its buttons */
+  --ui: 16px;               /* one "normal" text size: margins and columns */
+  --bar-em: 1rem;           /* top bar: the reader's text size */
+  --bar-height: calc(10px + var(--bar-em) * 3.25);  /* 10px is the room above */
 }
 /* The dark palette appears twice: for the reader's own choice, and for the
    system setting when no choice has been made. Keep the two identical. */
@@ -133,7 +134,9 @@ a:focus:not(:focus-visible), button:focus:not(:focus-visible){ outline: none; }
 .page-post .page, .page-book .page, .page-tag .page, .page-reading-review .page{ padding-top: 2.6rem; }
 
 /* ---- Top bar --------------------------------------------------------------- */
-/* Sized from --ui, not rem, so the text-size buttons leave the bar alone. */
+/* The name is the size of the body text, and everything in the bar is sized
+   from it, so the bar grows and shrinks with the text-size buttons. Only its
+   side margins stay put, like the page's. */
 .site-nav{
   position: sticky; top: 0; z-index: 40;
   display: flex; align-items: center;
@@ -143,10 +146,10 @@ a:focus:not(:focus-visible), button:focus:not(:focus-visible){ outline: none; }
 }
 .site-nav.is-hidden{ transform: translateY(-100%); }
 .site-nav-inner{
-  display: flex; align-items: center; gap: calc(var(--ui) * 1.1);
+  display: flex; align-items: center; gap: calc(var(--bar-em) * 1.08);
   width: 100%; max-width: var(--page-width); margin: 0 auto;
 }
-.site-name{ font-size: calc(var(--ui) * 1.02); color: var(--text); white-space: nowrap; }
+.site-name{ font-size: var(--bar-em); color: var(--text); white-space: nowrap; }
 .site-name.site-back{ color: var(--link); }
 .site-name .short{ display: none; }
 /* the blog's mark, one over epsilon, set as a slanted fraction */
@@ -154,25 +157,25 @@ a:focus:not(:focus-visible), button:focus:not(:focus-visible){ outline: none; }
 .frac-n{ font-size: .72em; vertical-align: .5em; }
 .frac-d{ font-size: .88em; }
 .nav-spacer{ flex: 1 1 auto; }
-.nav-link{ font-size: calc(var(--ui) * .88); white-space: nowrap; }
-.nav-tools{ display: flex; align-items: center; gap: calc(var(--ui) * .5); }
+.nav-link{ font-size: calc(var(--bar-em) * .86); white-space: nowrap; }
+.nav-tools{ display: flex; align-items: center; gap: calc(var(--bar-em) * .49); }
 
 /* the buttons are bare symbols: no border and no background box */
 .nav-btn{
   appearance: none; display: inline-flex; align-items: center; justify-content: center;
-  min-width: calc(var(--ui) * 1.85); min-height: calc(var(--ui) * 1.85); padding: calc(var(--ui) * .32) calc(var(--ui) * .65);
+  min-width: calc(var(--bar-em) * 1.81); min-height: calc(var(--bar-em) * 1.81); padding: calc(var(--bar-em) * .31) calc(var(--bar-em) * .64);
   border: 0; background: none; color: var(--text);
-  font-family: var(--sans); font-size: calc(var(--ui) * 1.05); line-height: 1; letter-spacing: .02em;
+  font-family: var(--sans); font-size: calc(var(--bar-em) * 1.03); line-height: 1; letter-spacing: .02em;
   cursor: pointer;
 }
-.nav-icon{ padding: calc(var(--ui) * .32); font-size: calc(var(--ui) * 1.25); }
+.nav-icon{ padding: calc(var(--bar-em) * .31); font-size: calc(var(--bar-em) * 1.225); }
 /* the menu symbol sits low in its font: lift it level with the name, or with
    the higher-set one over epsilon mark on blog pages */
-.menu-symbol{ position: relative; top: calc(var(--ui) * -.156); }
-.page-blog-home .menu-symbol, .page-book .menu-symbol{ top: calc(var(--ui) * -.23); }
+.menu-symbol{ position: relative; top: calc(var(--bar-em) * -.153); }
+.page-blog-home .menu-symbol, .page-book .menu-symbol{ top: calc(var(--bar-em) * -.226); }
 /* the text-size control: the two signs side by side */
 .size-ctl{ display: flex; }
-.size-ctl .nav-btn{ min-width: calc(var(--ui) * 1.75); }
+.size-ctl .nav-btn{ min-width: calc(var(--bar-em) * 1.72); }
 .size-ctl .nav-btn:disabled{ opacity: .35; cursor: default; }
 
 /* ---- Sidebar ---------------------------------------------------------------
@@ -498,7 +501,10 @@ sup[id^="fnref"]{ scroll-margin-top: calc(var(--bar-height) + 28px); }
 /* ---- Phones ----------------------------------------------------------------- */
 @media (max-width: 700px){
   /* Starting text size: the two home pages take the third of the eight steps,
-     tag pages the first. The top bar and margins stay small on all three. */
+     tag pages the first. The margins stay small on all three. */
+  /* at the largest text sizes the bar stops growing, so that it still fits
+     (and again below, where the name shortens to initials) */
+  :root{ --bar-em: min(1rem, 4.2vw); }
   html:has(body.page-home), html:has(body.page-blog-home){ font-size: 110%; --size-step: 2; --ui: 14.4px; }
   html:has(body.page-tag){ font-size: 90%; --size-step: 0; --ui: 14.4px; }
 
@@ -545,8 +551,9 @@ sup[id^="fnref"]{ scroll-margin-top: calc(var(--bar-height) + 28px); }
 }
 
 @media (max-width: 480px){
+  :root{ --bar-em: min(1rem, 6.6vw); }
   .site-name .full{ display: none; }
   .site-name .short{ display: inline; }
   .site-nav{ padding-left: calc(var(--ui) * .85); padding-right: calc(var(--ui) * .85); }
-  .site-nav-inner{ gap: calc(var(--ui) * .6); }
+  .site-nav-inner{ gap: calc(var(--bar-em) * .59); }
 }

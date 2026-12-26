@@ -32,8 +32,10 @@ design decisions are in this file's git history (before December 2026).
   or the 1/ε mark.
 - Running text on posts, collections and reviews is a little roomier (1.59
   line height) than elsewhere (1.48).
-- The top bar, margins and columns keep their normal size when the reader
-  changes text size (`--ui`); only the text grows. On blog pages the 1/ε mark is the way back to all posts.
+- Margins and columns keep their normal size when the reader changes text size
+  (`--ui`). The top bar follows the text (`--bar-em`): the name is the size of
+  the body text and everything in the bar is sized from it (capped on narrow
+  phones so that it fits). On blog pages the 1/ε mark is the way back to all posts.
   The name or mark is link-coloured only where it leads somewhere else.
 - Titles in lists navy, other links slate (both the original blue in dark
   mode). No underlines.
