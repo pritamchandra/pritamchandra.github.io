@@ -1,4 +1,4 @@
-# The links under "Links" in the home page's sidebar, after CV, Blog and A photo.
+# The links under "Links" in the home page's sidebar, after CV, Blog and A Photo.
 # A blank or null value hides that link.
 scholar: "https://scholar.google.com/citations?user=uywPPLAAAAAJ&hl=en"
 github: "https://github.com/pritamchandra"

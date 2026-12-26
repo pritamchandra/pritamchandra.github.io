@@ -72,7 +72,7 @@ front matter is the link used for Rajendra Bhatia in the teaching text.
 
 **CV.** Replace `assets/pritam-chandra-cv.pdf` with the new file, same name.
 
-**Photo.** The "A photo" link opens `assets/img/DP.jpg`. Replace that file, same
+**Photo.** The "A Photo" link opens `assets/img/DP.jpg`. Replace that file, same
 name, to change the picture.
 
 **Links.** Edit `_data/social.yml`. A blank value hides that link.
