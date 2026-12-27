@@ -20,7 +20,7 @@
 - year: 2024
   title: "Towards Analyzing Self-Attention via Linear Neural Networks"
   authors: "<strong>Pritam Chandra</strong>, Ankit Garg, Navin Goyal, Kunal Mittal, Tanmay Sinha"
-  venue: null
+  venue: "A gradient-flow analysis of linear self-attention on histogram tasks"
   link: "https://openreview.net/pdf?id=4fVuBf5HE9"
 
 - year: 2022
