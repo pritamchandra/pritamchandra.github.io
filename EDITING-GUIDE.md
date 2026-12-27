@@ -93,8 +93,10 @@ numbering counts up from the bottom automatically.
 you don't have one. For a PDF of your own, put it in `assets/preprints/` and
 use `link: "/assets/preprints/file.pdf"`.
 
-**Lecture notes:** `_data/notes.yml`, grouped by institution, newest first
-within each group. `in_progress: true` adds a `*`.
+**Lecture notes:** `_data/notes.yml`, in groups, each with its own `heading:`.
+Each note has a `title`, a `semester` (such as "Fall 2026") and a `link`. Keep
+each group newest first. `in_progress: true` adds a `*` and moves the note
+below the finished ones; delete that line when you finish it.
 
 **Academic service:** `_data/service.yml`, with `year`, `title`, `link` and
 `description`.

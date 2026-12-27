@@ -63,12 +63,16 @@ layout: default
       <h2>Select Lecture Notes</h2>
       {% for group in site.data.notes %}
       <section class="note-group">
-        <h3 class="note-inst"><em>{{ group.institution }}</em></h3>
+        <h3 class="note-head"><em>{{ group.heading }}</em></h3>
+        {%- comment -%} Finished notes first, then the starred ones. {%- endcomment -%}
+        {%- assign finished = group.notes | where_exp: "n", "n.in_progress != true" -%}
+        {%- assign starred = group.notes | where_exp: "n", "n.in_progress == true" -%}
+        {%- assign ordered = finished | concat: starred %}
         <ul class="work-list">
-          {% for note in group.notes %}
+          {% for note in ordered %}
           <li>
             <span class="work-num">{{ forloop.rindex }}</span>
-            <div>{% if note.link %}<a class="work-title" href="{% if note.link contains '://' %}{{ note.link }}{% else %}{{ note.link | relative_url }}{% endif %}">{{ note.title }}</a>{% else %}<span class="work-title">{{ note.title }}</span>{% endif %}{% if note.in_progress %}<span class="note-star">*</span>{% endif %} <span>({{ note.year }})</span></div>
+            <div>{% if note.link %}<a class="work-title" href="{% if note.link contains '://' %}{{ note.link }}{% else %}{{ note.link | relative_url }}{% endif %}">{{ note.title }}</a>{% else %}<span class="work-title">{{ note.title }}</span>{% endif %}{% if note.in_progress %}<span class="note-star">*</span>{% endif %} <span>({{ note.semester }})</span></div>
           </li>
           {% endfor %}
         </ul>

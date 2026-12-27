@@ -318,10 +318,10 @@ a.work-title{ color: var(--title); }
 .work-line .dot{ font-style: normal; }
 #service .work-line{ font-style: normal; }
 
-/* lecture notes, grouped by institution */
+/* lecture notes, in groups */
 .note-group + .note-group{ margin-top: 1.05em; padding-top: 1.05em; }
-.prose h3.note-inst{ margin: 0 0 .82em; line-height: 1.4; font-weight: 400; text-align: left; }
-.note-inst em{ font-weight: 400; }
+.prose h3.note-head{ margin: 0 0 .82em; line-height: 1.4; font-weight: 400; text-align: left; }
+.note-head em{ font-weight: 400; }
 .prose .note-group .work-list li{ margin-bottom: .4em; }
 .prose .note-group .work-list li:last-child{ margin-bottom: 0; }
 .note-star{ margin-left: .05em; }
