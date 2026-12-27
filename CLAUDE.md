@@ -98,6 +98,10 @@ selectors in `main.css`.
   page). Pieces with a `date` sort first, newest first; the rest by `order`.
   Chapters come from `_data/books/<slug>-chapters.yml`; its list order is the
   page order, and printed numerals come from position, not `number`.
+- **Handwritten notes:** `assets/notes/hndw/` holds web copies only. Run
+  `python3 _tools/shrink_notes.py <file>` on any new one before committing; it
+  moves the original to `for_later/hndw-originals/` (gitignored). Never commit a
+  full-size original.
 - **Tags:** matched as exact strings; each needs `blog/tag/<slugified>/index.md`
   whose `tag:` and `title:` use the same spelling.
 - **Reading list:** `_reading/` (outputs a page each; the list links to it only

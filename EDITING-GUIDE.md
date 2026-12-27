@@ -98,6 +98,12 @@ Each note has a `title`, a `semester` (such as "Fall 2026") and a `link`. Keep
 each group newest first. `in_progress: true` adds a `*` and moves the note
 below the finished ones; delete that line when you finish it.
 
+**Handwritten notes:** the files in `assets/notes/hndw/` are smaller copies
+(pages saved as images). Your full-size originals are in
+`for_later/hndw-originals/`, which stays on your Mac and is never uploaded, so
+back it up yourself. For a new or updated file, put it in `assets/notes/hndw/`
+and ask for it to be shrunk before pushing.
+
 **Academic service:** `_data/service.yml`, with `year`, `title`, `link` and
 `description`.
 

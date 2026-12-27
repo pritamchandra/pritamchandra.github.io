@@ -325,6 +325,7 @@ a.work-title{ color: var(--title); }
 .prose .note-group .work-list li{ margin-bottom: .4em; }
 .prose .note-group .work-list li:last-child{ margin-bottom: 0; }
 .note-star{ margin-left: .05em; }
+.note-term{ white-space: nowrap; }
 
 /* ---- Blog home and tag pages ----------------------------------------------- */
 .hero-art{ display: block; width: 100%; height: auto; color: var(--text-faint); }

@@ -72,7 +72,7 @@ layout: default
           {% for note in ordered %}
           <li>
             <span class="work-num">{{ forloop.rindex }}</span>
-            <div>{% if note.link %}<a class="work-title" href="{% if note.link contains '://' %}{{ note.link }}{% else %}{{ note.link | relative_url }}{% endif %}">{{ note.title }}</a>{% else %}<span class="work-title">{{ note.title }}</span>{% endif %}{% if note.in_progress %}<span class="note-star">*</span>{% endif %} <span>({{ note.semester }})</span></div>
+            <div>{% if note.link %}<a class="work-title" href="{% if note.link contains '://' %}{{ note.link }}{% else %}{{ note.link | relative_url }}{% endif %}">{{ note.title }}</a>{% else %}<span class="work-title">{{ note.title }}</span>{% endif %}{% if note.in_progress %}<span class="note-star">*</span>{% endif %} <span class="note-term">({{ note.semester }})</span></div>
           </li>
           {% endfor %}
         </ul>

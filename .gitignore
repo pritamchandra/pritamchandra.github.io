@@ -4,3 +4,6 @@ _site/
 .jekyll-metadata
 .DS_Store
 Gemfile.lock
+
+# full-size originals of the handwritten notes: kept here, never uploaded
+for_later/hndw-originals/
