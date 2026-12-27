@@ -1,0 +1,95 @@
+{
+  "hndw-ra-26.pdf": {
+    "title": "Real Analysis",
+    "chapters": {
+      "1": "What is real analysis, orders and least upper bounds",
+      "2": "The real numbers, Archimedean property",
+      "3": "Infinite sets and cardinality",
+      "4": "Metric, normed and inner product spaces, sequences",
+      "5": "Subsequences, Bolzano–Weierstrass, lim sup and lim inf",
+      "6": "More on lim sup and lim inf, ratio and root comparison",
+      "7": "Series and tests for convergence",
+      "8": "Examples of series, alternating series",
+      "9": "Open and closed sets, closure and interior",
+      "10": "Cantor's intersection theorem, compact sets",
+      "11": "Heine–Borel theorem, continuous functions",
+      "12": "Compactness, connectedness, uniform continuity",
+      "13": "Uniform continuity, roots of polynomials",
+      "14": "Lipschitz continuity, means of sequences",
+      "15": "Pointwise and uniform convergence",
+      "16": "What uniform convergence preserves, power series",
+      "17": "Power means, arithmetic-geometric mean, power series",
+      "18": "Taylor series and the remainder",
+      "19": "Binomial theorem, Madhava series, convex functions",
+      "20": "Convexity, power means, Riemann integral",
+      "21": "Fundamental theorem of calculus, bounded variation",
+      "22": "Rectifiable curves, discontinuities, Cantor set"
+    }
+  },
+  "hndw-fa-26.pdf": {
+    "title": "Fourier Analysis",
+    "chapters": {
+      "2": "Dirichlet problem on the disk, Laplace equation",
+      "3": "Fourier series, Abel convergence, Poisson kernel",
+      "4": "Dirac families, Poisson's theorem",
+      "5": "Cesàro summability, Dirichlet and Fejér kernels",
+      "6": "Lebesgue constants, Riemann–Lebesgue lemma, localization",
+      "7": "Convergence of Fourier series of integrable functions",
+      "8": "Divergence of Fourier series, trigonometric form",
+      "9": "Examples of Fourier series, Gibbs phenomenon",
+      "10": "Infinite products, positive definite sequences",
+      "11": "L² convergence, orthonormal bases, Bessel's inequality",
+      "12": "Convolutions in L¹",
+      "13": "The vibrating string",
+      "14": "Hilbert's inequality, Toeplitz matrices, pinching",
+      "15": "Diagonals as averages, norms of triangular truncation",
+      "16": "Fourier transforms and their properties",
+      "17": "Computing Fourier transforms, convolutions",
+      "18": "Fourier inversion, applications to differential equations",
+      "19": "Fourier–Plancherel transform on L²",
+      "20": "Schwartz space, Poisson summation, sampling theorem",
+      "21": "Uncertainty principles, heat flow on the half-plane",
+      "22, 23": "Applications of Fourier transforms to matrix analysis"
+    }
+  },
+  "hndw-tima-25.pdf": {
+    "title": "Advanced Matrix Analysis",
+    "chapters": {
+      "1": "Weyl's perturbation theorem, numerical range, singular values",
+      "2": "Minmax principles, Weyl's inequalities, Cauchy interlacing",
+      "3": "Singular value inequalities, von Neumann trace inequality",
+      "4": "Loewner's theorem, majorisation, Birkhoff's theorem",
+      "5": "Ky Fan principle, Lidskii, Hadamard inequality",
+      "6": "Lidskii's theorem, unitarily invariant norms",
+      "7": "Numerical range, pinching, Hoffman–Wielandt theorem",
+      "8": "Sunder's theorem in p-norms, Fiedler's inequality",
+      "9": "Hausdorff distance of spectra, Bauer–Fike theorem",
+      "10": "Continuity of eigenvalues, path inequality",
+      "11": "Metric flatness, Choi's counterexample",
+      "12": "Davis–Kahan sin Θ theorem, Sylvester equation",
+      "13": "Trace inequality revisited, spectral radius",
+      "14": "Solving the Sylvester equation",
+      "15": "Sylvester equation: Fourier methods and estimates",
+      "16": "Norm bounds for the Sylvester equation",
+      "17": "Eigenspace perturbation, Hall's marriage theorem",
+      "18": "Positive matrices, law of inertia, operator monotonicity",
+      "19": "Operator monotone functions, geometric mean",
+      "20": "Block matrices, operator convexity, positive maps",
+      "21": "Matrix AM–GM inequalities, Loewner matrices"
+    }
+  },
+  "hndw-lama-25.pdf": {
+    "title": "Matrix Analysis",
+    "chapters": {
+      "1": "Linear independence, dimension, isometries, Mazur–Ulam theorem",
+      "2": "Injectivity, rank–nullity, diagonalizability",
+      "3": "Rank, Sylvester's inequality, inner products and norms",
+      "4": "Norms, operator norms, error estimates",
+      "5": "A posteriori bounds, Gershgorin theorem, duality, adjoints",
+      "8": "Projections and subspaces, eigenvalues",
+      "9": "Normal operators, spectral theorem",
+      "10": "Commuting matrices, Schur's theorem",
+      "11": "Exponential and trace, normal products, Cayley–Hamilton"
+    }
+  }
+}

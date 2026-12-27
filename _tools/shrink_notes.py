@@ -5,7 +5,13 @@
 #
 # The full-size original moves to for_later/hndw-originals/ (never uploaded)
 # and the small copy takes its place. Needs PyMuPDF and Pillow.
-import io, pathlib, shutil, sys
+#
+# A bookmark that is only a chapter number gets its topic from
+# chapter_titles.json, in the original and in the copy. To name chapters
+# without making a new copy:
+#
+#   python3 _tools/shrink_notes.py --titles assets/notes/hndw/hndw-xx-26.pdf
+import io, json, pathlib, shutil, sys
 import pymupdf
 from PIL import Image, ImageChops, ImageStat
 
@@ -27,6 +33,23 @@ def colour_error(im, q):
         return 0.0
     diff = ImageChops.difference(im, q.convert('RGB'))
     return sum(ImageStat.Stat(diff, mask).mean) / 3
+
+
+def name_chapters(path):
+    """Adds topics to numbered bookmarks. The pages themselves are not rewritten."""
+    listed = json.loads((pathlib.Path(__file__).parent / 'chapter_titles.json').read_text())
+    info = listed.get(path.name)
+    if not info:
+        return
+    d = pymupdf.open(path)
+    toc = [[level, f'{t} {info["chapters"][t]}' if t in info['chapters'] else t, page]
+           for level, t, page in d.get_toc()]
+    meta = d.metadata
+    if toc == d.get_toc() and meta.get('title') == info['title']:
+        return
+    d.set_toc(toc)
+    d.set_metadata(dict(meta, title=info['title']))
+    d.saveIncr()
 
 
 def shrink(src, out):
@@ -53,13 +76,20 @@ def shrink(src, out):
 
 if __name__ == '__main__':
     here = pathlib.Path(__file__).resolve().parent.parent
-    for name in sys.argv[1:]:
+    titles_only = '--titles' in sys.argv
+    for name in [a for a in sys.argv[1:] if a != '--titles']:
         path = pathlib.Path(name).resolve()
+        original = here / 'for_later' / 'hndw-originals' / path.name
+        if titles_only:
+            for p in (path, original):
+                if p.exists():
+                    name_chapters(p)
+            continue
         if pymupdf.open(path).metadata.get('keywords') == MARK:
             print(f'{path.name}: already a small copy, left alone')
             continue
-        original = here / 'for_later' / 'hndw-originals' / path.name
         original.parent.mkdir(parents=True, exist_ok=True)
         shutil.move(path, original)
+        name_chapters(original)
         shrink(original, path)
         print(f'{path.name}: {original.stat().st_size / 1e6:.0f} MB -> {path.stat().st_size / 1e6:.0f} MB')

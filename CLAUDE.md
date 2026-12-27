@@ -101,7 +101,9 @@ selectors in `main.css`.
 - **Handwritten notes:** `assets/notes/hndw/` holds web copies only. Run
   `python3 _tools/shrink_notes.py <file>` on any new one before committing; it
   moves the original to `for_later/hndw-originals/` (gitignored). Never commit a
-  full-size original.
+  full-size original. Chapter topics for bookmarks that are bare numbers live in
+  `_tools/chapter_titles.json`; add new chapters there (read the pages first),
+  then run the script with `--titles` if the copy already exists.
 - **Tags:** matched as exact strings; each needs `blog/tag/<slugified>/index.md`
   whose `tag:` and `title:` use the same spelling.
 - **Reading list:** `_reading/` (outputs a page each; the list links to it only

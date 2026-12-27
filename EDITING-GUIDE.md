@@ -102,7 +102,9 @@ below the finished ones; delete that line when you finish it.
 (pages saved as images). Your full-size originals are in
 `for_later/hndw-originals/`, which stays on your Mac and is never uploaded, so
 back it up yourself. For a new or updated file, put it in `assets/notes/hndw/`
-and ask for it to be shrunk before pushing.
+and ask for it to be shrunk before pushing. The chapter titles in each PDF's
+sidebar come from `_tools/chapter_titles.json`; change a title there and ask for
+it to be applied.
 
 **Academic service:** `_data/service.yml`, with `year`, `title`, `link` and
 `description`.

@@ -319,7 +319,7 @@ a.work-title{ color: var(--title); }
 #service .work-line{ font-style: normal; }
 
 /* lecture notes, in groups */
-.note-group + .note-group{ margin-top: 1.05em; padding-top: 1.05em; }
+.note-group + .note-group{ margin-top: 1.05em; }
 .prose h3.note-head{ margin: 0 0 .82em; line-height: 1.4; font-weight: 400; text-align: left; }
 .note-head em{ font-weight: 400; }
 .prose .note-group .work-list li{ margin-bottom: .4em; }
