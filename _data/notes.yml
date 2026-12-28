@@ -4,7 +4,7 @@
 # Keep each group's notes newest first. Notes marked `in_progress: true` get a
 # * after the title and are moved below the others automatically. The list is
 # numbered from the bottom.
-- heading: "My lecture notes compiled during my teaching fellowship at Ashoka University"
+- heading: "Notes from my lectures as a Teaching Fellow at Ashoka University"
   notes:
     - semester: "Fall 2026"
       title: "Real Analysis"
