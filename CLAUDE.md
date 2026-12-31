@@ -68,8 +68,10 @@ design decisions are in this file's git history (before December 2026).
   screens and 110% on phones.
 - Films: the four favourites (posters, or the name where there is none), then
   every logged film, one numbered line each (date and review drop underneath
-  only when they don't fit), no rating; a link shows only reviewed films.
-  Reviews are justified, with the poster beside the title.
+  only when they don't fit), then a "Before 2020" group (marked watched, never
+  logged; no date). Dates are "Dec 2026", "Review" is italic, serial numbers
+  are right-aligned, no rating; a link shows only reviewed films. Reviews are
+  justified, with the poster beside the title.
 - Other pages end with *Jesu Juva* (no copyright line).
 
 ## Layout of the code

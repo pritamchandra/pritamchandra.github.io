@@ -430,6 +430,9 @@ a.work-title{ color: var(--title); }
 .prose .film-row{ display: block; position: relative; margin-bottom: .55em; padding-left: 2.35em; }
 .film-line{ display: flex; flex-wrap: wrap; align-items: baseline; column-gap: .9em; }
 .film-line .meta-line{ white-space: nowrap; }
+.film-review-link{ font-style: italic; }
+/* serial numbers line up on their last digit */
+.film-row .work-num{ width: 1.75em; text-align: right; font-variant-numeric: tabular-nums; }
 .film-toggle{ appearance: none; border: 0; padding: 0; background: none; font: inherit; color: var(--link); cursor: pointer; }
 html:not(.js) .film-toggle-wrap{ display: none; }
 /* a favourite without a poster shows its name instead */

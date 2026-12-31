@@ -6,8 +6,9 @@
 
 It writes _data/films.json (the list), _films/<film>.html (one file per review),
 assets/img/films/ (posters) and, from an export, _data/film_favourites.yml.
-Each film appears once, with its latest diary entry. Only the Python that comes
-with the computer is needed.
+Each film appears once, with its latest diary entry. Films marked as watched but
+never logged have no date ('watched' is empty). Only the Python that comes with
+the computer is needed.
 """
 import csv
 import html
@@ -277,6 +278,13 @@ def from_zip(source):
             film['poster'] = f'/assets/img/films/{poster.name}'
         review = by_link.get(row['Letterboxd URI']) or by_day.get((name, row['Watched Date']), '')
         write_review(film, from_export(review) if review else '')
+
+    # marked as watched but never logged: listed with no date, under "Before 2020"
+    for row in rows('watched.csv'):
+        year = int(row['Year'] or 0)
+        if key(row['Name'], year) not in latest and not find(films, row['Name'], year):
+            films.append({'title': row['Name'], 'year': year, 'slug': new_slug(films, row['Name'], year),
+                          'watched': '', 'logged': row['Date'], 'link': row['Letterboxd URI'], 'review': False})
     save(films)
 
     # the four favourites (nothing else in the profile is used)

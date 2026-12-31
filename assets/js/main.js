@@ -142,6 +142,8 @@
     all('.reading-row').forEach((row) => {
       row.hidden = (!everything && row.dataset.year !== shownYear) || (reviewedOnly && !row.hasAttribute('data-review'));
     });
+    /* a group's heading goes when none of its rows are left */
+    all('[data-row-group]').forEach((group) => { group.hidden = !group.querySelector('.reading-row:not([hidden])'); });
     /* favourites and the "All" heading belong to the full list */
     all('[data-full-list]').forEach((el) => { el.hidden = !everything; });
     all('[data-reading-year]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.readingYear === shownYear));
