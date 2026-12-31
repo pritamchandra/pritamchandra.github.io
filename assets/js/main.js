@@ -231,6 +231,14 @@
     });
   }, { passive: true });
 
+  /* ---------- tables: one too wide for the column scrolls in its own box ---------- */
+  all('main table').forEach((table) => {
+    const box = document.createElement('div');
+    box.className = 'scroll-x';
+    table.replaceWith(box);
+    box.appendChild(table);
+  });
+
   /* ---------- maths ---------- */
   if (window.renderMathInElement) {
     window.renderMathInElement(document.body, {
@@ -242,39 +250,38 @@
       ],
       throwOnError: false
     });
-    /* Only an equation wider than its column is set flush left (see
-       main.css). Watch the inner .katex box: it grows with the equation,
-       including when the text-size buttons change. */
-    const markOverflow = (katex) => {
-      const display = katex.closest('.katex-display');
-      display.classList.toggle('katex-overflowing', display.scrollWidth > display.clientWidth + 1);
-    };
     const equations = all('.katex-display > .katex');
-    equations.forEach(markOverflow);
-    if (window.ResizeObserver) {
-      const observer = new ResizeObserver((entries) => entries.forEach((entry) => markOverflow(entry.target)));
-      equations.forEach((equation) => observer.observe(equation));
-    } else {
-      window.addEventListener('resize', () => equations.forEach(markOverflow));
-    }
-
-    /* An inline formula too long for its line cannot wrap, so it scrolls by
-       itself instead of widening the page. */
     const inline = all('.katex').filter((katex) => !katex.closest('.katex-display'));
-    const blockOf = (katex) => katex.closest('p, li, h1, h2, h3, div, .thm-label');
-    const fitInline = (katex) => {
-      const block = blockOf(katex);
-      if (!block) return;
-      katex.classList.remove('katex-long');
-      katex.classList.toggle('katex-long', katex.getBoundingClientRect().width > block.clientWidth + 1);
+    /* Only an equation wider than its column is set flush left (see main.css). */
+    const boxes = equations.map((equation) => equation.closest('.katex-display'));
+    /* An inline formula too long for its line cannot wrap, so it scrolls by
+       itself. The line is the block's width without its padding. */
+    const tooLong = (katex) => {
+      const block = katex.closest('p, li, td, th, h1, h2, h3, div, .thm-label');
+      if (!block || !block.clientWidth) return false;
+      const style = getComputedStyle(block);
+      const line = block.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+      return katex.getBoundingClientRect().width > line + 1;
     };
-    inline.forEach(fitInline);
-    if (window.ResizeObserver) {
-      const blocks = new ResizeObserver((entries) => entries.forEach((entry) =>
-        inline.filter((katex) => blockOf(katex) === entry.target).forEach(fitInline)));
-      new Set(inline.map(blockOf).filter(Boolean)).forEach((block) => blocks.observe(block));
-    } else {
-      window.addEventListener('resize', () => inline.forEach(fitInline));
-    }
+    /* all the measuring first, then all the changes: quick on long pages */
+    const fit = () => {
+      inline.forEach((katex) => katex.classList.remove('katex-long'));
+      inline.filter(tooLong).forEach((katex) => katex.classList.add('katex-long'));
+      const wide = boxes.map((box) => box.scrollWidth > box.clientWidth + 1);
+      boxes.forEach((box, i) => box.classList.toggle('katex-overflowing', wide[i]));
+    };
+    let queued = false;
+    const refit = () => {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(() => { queued = false; fit(); });
+    };
+    fit();
+    /* Again whenever the column changes size (the text-size buttons, turning
+       the phone, opening a section) and when the maths fonts arrive. */
+    const column = document.querySelector('main');
+    if (window.ResizeObserver && column) new ResizeObserver(refit).observe(column);
+    else window.addEventListener('resize', refit);
+    if (document.fonts) document.fonts.addEventListener('loadingdone', refit);
   }
 })();

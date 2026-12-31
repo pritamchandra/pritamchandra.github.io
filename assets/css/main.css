@@ -96,7 +96,7 @@ h1, h2, h3, h4, p, ul, ol, dl, figure, blockquote{ margin: 0; }
 h1, h2, h3, h4{ font-weight: 600; line-height: 1.3; }
 p{ margin: 0 0 1.15em; }
 p:last-child{ margin-bottom: 0; }
-img, svg, audio, video{ max-width: 100%; }
+img, svg, audio, video, iframe{ max-width: 100%; }
 a{ color: var(--link); text-decoration: none; }
 a, button{ -webkit-tap-highlight-color: transparent; }
 /* no focus ring after a tap or click; keyboard focus keeps it */
@@ -289,6 +289,14 @@ code{ font-family: var(--mono); font-size: .88em; }
 .prose hr{ border: 0; height: auto; margin: 2em 0; text-align: center; }
 .prose hr::after{ content: "\2042"; color: var(--grey); }
 
+/* Nothing may spill sideways. A word too long for its line breaks. Anything
+   else that is too wide scrolls by itself: display equations and code blocks
+   through their own rules, tables inside the .scroll-x box that main.js puts
+   round them, and long inline formulas once main.js marks them .katex-long. */
+.prose{ overflow-wrap: break-word; }
+.scroll-x{ overflow-x: auto; margin: 1.29em 0; }
+.scroll-x > table{ margin: 0; }
+html:not(.js) .prose table{ display: block; overflow-x: auto; }
 table{ border-collapse: collapse; width: 100%; margin: 1.4em 0; font-size: .92em; }
 caption{ text-align: left; font-family: var(--sans); font-size: .8rem; color: var(--text-muted); margin-bottom: .4em; }
 th, td{ text-align: left; padding: .5em .7em; border-bottom: 1px solid var(--border); vertical-align: top; }
@@ -516,8 +524,6 @@ sup[id^="fnref"]{ scroll-margin-top: calc(var(--bar-height) + 28px); }
   .page{ grid-template-columns: minmax(0, 1fr); padding-left: calc(var(--ui) * 3.04); padding-right: calc(var(--ui) * 3.04); }
   .site-nav{ padding-left: calc(var(--ui) * 1.875); padding-right: calc(var(--ui) * 1.875); }
   .page > main{ grid-column: 1; max-width: 100%; }
-  /* a word too long for the line breaks instead of widening the page */
-  .prose{ overflow-wrap: break-word; }
   .page-blog-home .page > .intro{ grid-column: 1; }
   /* without JavaScript the sidebar stays in the page, above the text */
   html:not(.js) .sidebar, html:not(.js) .page > main{ grid-row: auto; }

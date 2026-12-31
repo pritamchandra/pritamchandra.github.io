@@ -116,8 +116,10 @@ selectors in `main.css`.
 - **Saved stylesheets:** GitHub Pages lets browsers keep files for ten
   minutes, so a new page can meet an old `main.css` and look wrecked.
   `default.html` adds the build time to the CSS and JS addresses; keep it.
-- **Long inline formulas** cannot wrap; `main.js` marks them `.katex-long` so
-  they scroll by themselves instead of widening the page.
+- **Nothing may spill sideways**, at any width or text size: long words break;
+  display maths, code blocks, tables (`main.js` wraps each in `.scroll-x`) and
+  long inline formulas (`.katex-long`) scroll by themselves. Check a new kind
+  of wide content at the largest text size on a narrow screen.
 - **kramdown and inline math:** in bare `$...$`, kramdown eats `\# \! \{ \}`
   and may read paired `*` or `|` as emphasis or tables. Raw `<div>` blocks are
   safe. A Markdown numbered list breaks if a step contains a block element;
