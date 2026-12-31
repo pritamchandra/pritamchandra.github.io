@@ -10,8 +10,12 @@ design decisions are in this file's git history (before December 2026).
 
 ## Ground rules
 
-- Stock Jekyll only: no plugins, no GitHub Actions, no npm, no CDN. Fonts and
-  KaTeX are served from the repository.
+- Stock Jekyll only: no plugins, no npm, no CDN. Fonts and KaTeX are served
+  from the repository.
+- One GitHub Action, approved by Pritam (December 2026):
+  `.github/workflows/films.yml` runs `_tools/letterboxd.py feed` daily and
+  commits new films to `main`. **Run `git pull --rebase` before pushing.** Add
+  no other Actions without asking.
 - Build with **`jekyll _3.10.0_ build`** (GitHub Pages' version). The default
   `jekyll` on this machine is 4.x, which gives undated collection pieces
   today's date and reorders them. If the shell can't find `jekyll`, run it
@@ -62,6 +66,10 @@ design decisions are in this file's git history (before December 2026).
   other way), the Ezra quotation set right of centre, then "Homepage" and
   "Reading List". Entries are not numbered. Text starts at 120% on wide
   screens and 110% on phones.
+- Films: the four favourites (posters, or the name where there is none), then
+  every logged film, one numbered line each (date and review drop underneath
+  only when they don't fit), no rating; a link shows only reviewed films.
+  Reviews are justified, with the poster beside the title.
 - Other pages end with *Jesu Juva* (no copyright line).
 
 ## Layout of the code
@@ -74,7 +82,7 @@ design decisions are in this file's git history (before December 2026).
 - `_layouts/default.html`: head, top bar, scripts. Its inline head script
   applies saved theme/size and the home section before first paint.
 - `_layouts/`: `home`, `blog-home`, `book` (collections), `post`, `tag`,
-  `reading`, `reading-review`.
+  `reading`, `reading-review`, `films`, `film-review`.
 - `_includes/`: `entry` (list item on blog home and tag pages), `all-entries`
   (the posts-and-collections list behind them), `work-list` and `year-line`
   (home lists), `teaching-description.md` (Pritam's text), `book-data` /
@@ -104,6 +112,12 @@ selectors in `main.css`.
   full-size original. Chapter topics for bookmarks that are bare numbers live in
   `_tools/chapter_titles.json`; add new chapters there (read the pages first),
   then run the script with `--titles` if the copy already exists.
+- **Films:** `_data/films.json` (the list) and `_films/` (one file per review)
+  are written by `_tools/letterboxd.py`; don't hand-edit. `feed` mode adds the
+  latest ten entries of the public feed; `export <zip>` rebuilds from a
+  Letterboxd export (never commit the zip: it holds private profile data).
+  `_data/film_favourites.yml` is editable by hand. Older films have no posters
+  yet (the export has none). Film pages carry `no-math`, so `$` stays a dollar.
 - **Tags:** matched as exact strings; each needs `blog/tag/<slugified>/index.md`
   whose `tag:` and `title:` use the same spelling.
 - **Reading list:** `_reading/` (outputs a page each; the list links to it only

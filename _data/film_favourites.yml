@@ -1,0 +1,14 @@
+# Your Letterboxd top four, shown at the top of the films page. The daily
+# update cannot see them, so edit this by hand when they change.
+- title: "The Lord of the Rings: The Fellowship of the Ring"
+  year: 2001
+  link: "https://boxd.it/2b5O"
+- title: "About Love"
+  year: 2019
+  link: "https://boxd.it/muha"
+- title: "Salaam Bombay!"
+  year: 1988
+  link: "https://boxd.it/Qhi"
+- title: "The Disciple"
+  year: 2020
+  link: "https://boxd.it/riwi"

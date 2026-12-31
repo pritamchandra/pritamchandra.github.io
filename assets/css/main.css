@@ -137,7 +137,7 @@ body.page-home{ --column-gap: calc(var(--ui) * 2.7); }
   padding: 3.6rem calc(var(--ui) * 4.25) 3.6rem calc(var(--ui) * 1.25);
 }
 .page > main{ grid-column: 2; grid-row: 1; min-width: 0; max-width: var(--text-width); }
-.page-post .page, .page-book .page, .page-tag .page, .page-reading-review .page{ padding-top: 2.6rem; }
+.page-post .page, .page-book .page, .page-tag .page, .page-reading-review .page, .page-film-review .page{ padding-top: 2.6rem; }
 
 /* ---- Top bar --------------------------------------------------------------- */
 /* The name is the size of the body text, and everything in the bar is sized
@@ -249,10 +249,10 @@ body.page-home{ --column-gap: calc(var(--ui) * 2.7); }
 .prose em{ font-style: italic; }
 /* Posts, collections and reviews read a little looser than the rest. The
    title block and the sign-off keep the usual spacing. */
-:is(.page-post, .page-book, .page-reading-review) .prose{ line-height: 1.59; }
-:is(.page-post, .page-book, .page-reading-review) .prose p:not(.verse):not(.chords):not(:last-child){ margin-bottom: 1.02em; }
-:is(.page-post, .page-book, .page-reading-review) .prose .entry-head,
-:is(.page-post, .page-book, .page-reading-review) .site-foot{ line-height: 1.48; }
+:is(.page-post, .page-book, .page-reading-review, .page-film-review) .prose{ line-height: 1.59; }
+:is(.page-post, .page-book, .page-reading-review, .page-film-review) .prose p:not(.verse):not(.chords):not(:last-child){ margin-bottom: 1.02em; }
+:is(.page-post, .page-book, .page-reading-review, .page-film-review) .prose .entry-head,
+:is(.page-post, .page-book, .page-reading-review, .page-film-review) .site-foot{ line-height: 1.48; }
 
 /* optional `align: justify` or `align: center` in a page's front matter;
    only running text is affected, never verse, quotes or captions */
@@ -422,7 +422,28 @@ a.work-title{ color: var(--title); }
 .cover{ display: block; width: 100%; aspect-ratio: 2 / 3; object-fit: cover; background: var(--bg-raised); }
 .cover-blank{ background: var(--bg-inset); }
 /* on the reading list and reviews, the small line's links look like links */
-.page-reading .meta-line a, .page-reading-review .meta-line a{ color: var(--link); }
+.page-reading .meta-line a, .page-reading-review .meta-line a,
+.page-films .meta-line a, .page-film-review .meta-line a{ color: var(--link); }
+
+/* ---- Films ------------------------------------------------------------------ */
+/* one numbered line each; the date drops underneath only when it doesn't fit */
+.prose .film-row{ display: block; position: relative; margin-bottom: .55em; padding-left: 2.35em; }
+.film-line{ display: flex; flex-wrap: wrap; align-items: baseline; column-gap: .9em; }
+.film-line .meta-line{ white-space: nowrap; }
+.film-toggle{ appearance: none; border: 0; padding: 0; background: none; font: inherit; color: var(--link); cursor: pointer; }
+html:not(.js) .film-toggle-wrap{ display: none; }
+/* a favourite without a poster shows its name instead */
+.cover-name{
+  display: flex; align-items: center; justify-content: center; box-sizing: border-box; padding: .4em;
+  font-size: .74rem; line-height: 1.3; text-align: center; color: var(--text-muted);
+  overflow: hidden; overflow-wrap: anywhere; hyphens: auto; -webkit-hyphens: auto;
+}
+@media (max-width: 700px){ .cover-name{ padding: .2em; font-size: .6rem; } }
+.film-head{ display: flex; align-items: flex-start; gap: 1.2em; }
+.film-head .cover{ flex: 0 0 auto; width: calc(var(--ui) * 6.4); }
+.film-head > div{ min-width: 0; }
+/* reviews, of films and of books, are justified */
+.page-film-review .review p, .page-reading-review .prose p{ text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
 
 /* ---- Maths ------------------------------------------------------------------
    A display equation is centred if it fits. If it is wider than the column it
@@ -499,8 +520,8 @@ sup[id^="fnref"]{ scroll-margin-top: calc(var(--bar-height) + 28px); }
 @media (min-width: 700.02px){
   /* posts, collections and reviews have a slightly wider text column than the
      home pages: half their right margin */
-  .page-post .page, .page-book .page, .page-reading-review .page{ padding-right: calc(var(--ui) * 2.125); }
-  .page-post .page > main, .page-book .page > main, .page-reading-review .page > main{ max-width: none; }
+  .page-post .page, .page-book .page, .page-reading-review .page, .page-film-review .page{ padding-right: calc(var(--ui) * 2.125); }
+  .page-post .page > main, .page-book .page > main, .page-reading-review .page > main, .page-film-review .page > main{ max-width: none; }
 
   /* the two home pages start at the fourth of the eight text sizes */
   html:has(body.page-home), html:has(body.page-blog-home){ font-size: 120%; --size-step: 3; }

@@ -1,0 +1,60 @@
+---
+layout: default
+---
+{%- comment -%}
+  Films from Letterboxd: the four favourites, then every logged film, most
+  recently watched first. The sidebar (hidden until the menu button is
+  pressed) filters by year; the link above the list shows only the films with
+  a review. The data is written by _tools/letterboxd.py.
+  Elements marked data-full-list are hidden while a year is chosen.
+{%- endcomment -%}
+{% assign films = site.data.films %}
+{% assign favourites = site.data.film_favourites %}
+{% assign years = films | group_by_exp: "film", "film.watched | slice: 0, 4" %}
+<div class="page">
+  <aside class="sidebar" id="sidebar" aria-label="Timeline">
+    {% include drawer-close.html %}
+    <h2>Timeline</h2>
+    <ul class="year-filter sidebar-small">
+      <li><button type="button" data-reading-year="all" aria-pressed="true">All</button></li>
+      {% for year in years %}
+      <li><button type="button" data-reading-year="{{ year.name }}" aria-pressed="false">{{ year.name }}</button> <span class="count">({{ year.items.size }})</span></li>
+      {% endfor %}
+    </ul>
+  </aside>
+
+  <main class="prose no-math" id="main">
+    <h1 class="visually-hidden">Films</h1>
+
+    {% if favourites.size > 0 %}
+    <h2 class="favorites-label" data-full-list>Favorites</h2>
+    <div class="favorites" data-full-list>
+      {% for favourite in favourites %}
+      {% assign film = films | where: "title", favourite.title | first %}
+      {% assign poster = favourite.poster | default: film.poster %}
+      {% if film.review %}{% capture href %}{{ '/films/' | append: film.slug | append: '/' | relative_url }}{% endcapture %}{% else %}{% assign href = film.link | default: favourite.link %}{% endif %}
+      <a class="favorite" href="{{ href }}" title="{{ favourite.title | escape }}">
+        {% if poster %}<img class="cover" src="{{ poster | relative_url }}" alt="Poster of {{ favourite.title | escape }}" loading="lazy">{% else %}<span class="cover cover-blank cover-name">{{ favourite.title | escape }}</span>{% endif %}
+      </a>
+      {% endfor %}
+    </div>
+    {% endif %}
+
+    <h2 data-full-list>All films</h2>
+    <p class="reading-count"><span data-film-count data-all="{{ films.size }} films">{{ films.size }} films</span> <span class="film-toggle-wrap">&middot; <button type="button" class="film-toggle" data-reviewed-toggle>See reviewed films only</button></span></p>
+
+    <ul class="reading-list">
+      {% for film in films %}
+      <li class="reading-row film-row" data-year="{{ film.watched | slice: 0, 4 }}"{% if film.review %} data-review{% endif %}>
+        <span class="work-num">{{ forloop.rindex }}</span>
+        <div class="film-line">
+          <a class="entry-title" href="{{ film.link }}">{{ film.title | escape }}</a>
+          <div class="meta-line">{{ film.watched | date: "%-d %b %Y" }}{% if film.review %} &middot; <a href="{{ '/films/' | append: film.slug | append: '/' | relative_url }}">review</a>{% endif %}</div>
+        </div>
+      </li>
+      {% endfor %}
+    </ul>
+
+    {% include footer.html %}
+  </main>
+</div>

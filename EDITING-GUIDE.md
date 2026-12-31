@@ -10,7 +10,7 @@ This folder **is** the website. Edit files here, then send them to GitHub,
 which rebuilds the live site in a minute or two.
 
 1. Make your edits and save.
-2. Optionally preview them first (see §7).
+2. Optionally preview them first (see §8).
 3. In Terminal, from this folder, one line at a time:
 
 ```bash
@@ -20,6 +20,12 @@ git add -A
 ```bash
 git commit -m "Say what you changed"
 ```
+
+```bash
+git pull --rebase
+```
+
+(The films job adds to GitHub by itself, so fetch its additions first.)
 
 ```bash
 git push
@@ -45,6 +51,7 @@ _includes/teaching-description.md   the Teaching Experience text
 _posts/               one file per post
 _books/               one file per poem or piece in a collection
 _reading/             one file per book on the reading list
+_films/               film reviews, written by the Letterboxd job (§7)
 blog/<name>/index.md  one folder per collection
 blog/tag/<name>/      one tiny file per tag
 assets/               CV, papers, notes, images, audio, video
@@ -390,7 +397,23 @@ An optional review. Leave empty for none.
 The easiest way to add a book is to paste its Goodreads link into a chat with
 Claude, with the year you finished it.
 
-## 7. Previewing
+## 7. Films (from Letterboxd)
+
+Log a film on Letterboxd **with a date** and it appears at `/films/` by itself,
+within a day. Once a morning (06:47 in India) GitHub reads your public feed and
+adds what is new. Films only marked as watched or rated are not in the feed.
+
+- Each film is listed once, with your latest diary entry and its review.
+- To fetch at once: on GitHub, **Actions** → **Update films** → **Run workflow**.
+- The four favourites are in `_data/film_favourites.yml`; edit them by hand.
+- Don't edit `_data/films.json` or `_films/`; the job writes them.
+- The feed holds only your latest ten entries. If you log more than ten in a
+  day, change an old entry or delete one, download a fresh export (Letterboxd →
+  Settings → Data) and ask for it to be brought in.
+- GitHub pauses the job if nothing in the site changes for 60 days, and emails
+  you. Switch it back on under **Actions** → **Update films**.
+
+## 8. Previewing
 
 ```bash
 jekyll _3.10.0_ serve

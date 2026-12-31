@@ -1,0 +1,22 @@
+---
+layout: default
+---
+{%- comment -%} One review from Letterboxd, with its poster beside the title. {%- endcomment -%}
+<div class="page">
+  <main class="prose no-math" id="main">
+    <header class="entry-head film-head">
+      {% if page.poster %}<img class="cover" src="{{ page.poster | relative_url }}" alt="Poster of {{ page.title | escape }}">{% endif %}
+      <div>
+        <h1>{{ page.title | escape }}</h1>
+        <div class="meta-line">{{ page.released }} &middot; <a href="{{ page.letterboxd }}">Letterboxd</a></div>
+        <div class="post-date">watched {{ page.watched | date: "%-d %b %Y" }}</div>
+      </div>
+    </header>
+
+    <div class="review">
+      {{ content }}
+    </div>
+
+    {% include footer.html %}
+  </main>
+</div>

@@ -33,6 +33,9 @@ collections:
     output: true    # each book DOES get its own page — that's where its
                      # full review lives, when it has one (see reading.html)
     permalink: /reading/:path/
+  films:
+    output: true    # one page per film review, written by _tools/letterboxd.py
+    permalink: /films/:path/
 
 defaults:
   - scope:
@@ -50,6 +53,11 @@ defaults:
       type: "reading"
     values:
       layout: "reading-review"
+  - scope:
+      path: ""
+      type: "films"
+    values:
+      layout: "film-review"
 
 exclude:
   - assets/vendor/katex/README.md
@@ -62,6 +70,6 @@ exclude:
   - "*.log"
   - for_later/
 
-# No GitHub Actions build and no Jekyll plugins beyond what GitHub Pages
-# ships by default — everything here (collections, where/sort/group_by,
-# date filters) is stock Jekyll/Liquid.
+# GitHub Pages builds the site itself, with no plugins beyond what it ships by
+# default. The one GitHub Action (.github/workflows/films.yml) only adds new
+# Letterboxd entries to the repository.

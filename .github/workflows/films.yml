@@ -1,0 +1,43 @@
+# Once a day, adds new Letterboxd entries to the films page. This is the only
+# GitHub Action on the site. "Run workflow" on the Actions tab runs it at once.
+name: Update films
+on:
+  schedule:
+    - cron: "17 1 * * *"      # 06:47 in India; GitHub may start it a little late
+  workflow_dispatch:
+  push:
+    paths: [".github/workflows/films.yml", "_tools/letterboxd.py"]
+
+permissions:
+  contents: write             # to save new films
+  pages: write                # to ask GitHub Pages to rebuild the site
+
+concurrency:
+  group: films
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Read the Letterboxd feed
+        run: python3 _tools/letterboxd.py feed
+      - name: Save and publish anything new
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git add _data/films.json _films
+          if [ -d assets/img/films ]; then git add assets/img/films; fi
+          if git diff --cached --quiet; then
+            echo "Nothing new."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Films: new entries from Letterboxd"
+          git pull --rebase
+          git push
+          # a commit made by an Action does not rebuild the site by itself
+          curl --fail-with-body -sS -X POST \
+            -H "Authorization: Bearer $TOKEN" -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/$GITHUB_REPOSITORY/pages/builds"

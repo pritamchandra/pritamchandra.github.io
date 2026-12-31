@@ -134,16 +134,31 @@
     });
   }
 
-  /* ---------- reading list: by year ---------- */
-  onClick('[data-reading-year]', (button) => {
-    const year = button.dataset.readingYear;
-    const everything = year === 'all';
-    all('.reading-row').forEach((row) => { row.hidden = !everything && row.dataset.year !== year; });
-    /* favourites, the "All books" heading and the count belong to the full list */
+  /* ---------- reading list and films: by year; films also by "has a review" ---------- */
+  let shownYear = 'all';
+  let reviewedOnly = false;
+  const paintRows = () => {
+    const everything = shownYear === 'all';
+    all('.reading-row').forEach((row) => {
+      row.hidden = (!everything && row.dataset.year !== shownYear) || (reviewedOnly && !row.hasAttribute('data-review'));
+    });
+    /* favourites and the "All" heading belong to the full list */
     all('[data-full-list]').forEach((el) => { el.hidden = !everything; });
-    all('[data-reading-year]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.readingYear === year));
-    closeDrawer();
+    all('[data-reading-year]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.readingYear === shownYear));
+    all('[data-film-count]').forEach((el) => {
+      const shown = all('.reading-row').filter((row) => !row.hidden).length;
+      el.textContent = everything && !reviewedOnly ? el.dataset.all : shown + (reviewedOnly ? ' reviewed' : '') + (shown === 1 ? ' film' : ' films');
+    });
+    all('[data-reviewed-toggle]').forEach((b) => { b.textContent = reviewedOnly ? 'See all films' : 'See reviewed films only'; });
+  };
+  onClick('[data-reading-year]', (button) => { shownYear = button.dataset.readingYear; paintRows(); closeDrawer(); });
+  onClick('[data-reviewed-toggle]', () => {
+    reviewedOnly = !reviewedOnly;
+    /* kept in the address, so coming back from a review keeps the short list */
+    history.replaceState(null, '', reviewedOnly ? '#reviewed' : location.pathname + location.search);
+    paintRows();
   });
+  if (location.hash === '#reviewed' && pageIs('films')) { reviewedOnly = true; paintRows(); }
 
   /* ---------- share: copy a page, chapter or piece link ---------- */
   const copyWithoutClipboardApi = (text) => {
@@ -248,6 +263,8 @@
         { left: '$', right: '$', display: false },
         { left: '\\(', right: '\\)', display: false }
       ],
+      /* a dollar sign in a film title or review is money, not maths */
+      ignoredClasses: ['no-math'],
       throwOnError: false
     });
     const equations = all('.katex-display > .katex');
