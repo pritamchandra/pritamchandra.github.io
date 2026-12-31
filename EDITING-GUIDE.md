@@ -402,12 +402,13 @@ Claude, with the year you finished it.
 Log a film on Letterboxd **with a date** and it appears at `/films/` by itself,
 within a day. Once a morning (06:47 in India) GitHub reads your public feed and
 adds what is new. Films only marked as watched or rated are not in the feed:
-those from your export are listed without a date under **Before 2020**, and
+those from your export are listed without a date under **Before Apr 2020**, and
 new ones of that kind need a fresh export.
 
 - Each film is listed once, with your latest diary entry and its review.
 - To fetch at once: on GitHub, **Actions** → **Update films** → **Run workflow**.
 - The four favourites are in `_data/film_favourites.yml`; edit them by hand.
+  `poster:` there is the web address of a picture.
 - Don't edit `_data/films.json` or `_films/`; the job writes them.
 - The feed holds only your latest ten entries. If you log more than ten in a
   day, change an old entry or delete one, download a fresh export (Letterboxd →

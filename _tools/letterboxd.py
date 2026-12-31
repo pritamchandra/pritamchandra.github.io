@@ -249,6 +249,17 @@ def from_feed():
           + (': ' + ', '.join(added) if added else ''))
 
 
+def favourite_posters():
+    """Poster addresses already chosen for favourites, so an import keeps them."""
+    posters, title = {}, None
+    for line in FAVOURITES.read_text(encoding='utf-8').splitlines() if FAVOURITES.exists() else []:
+        if line.startswith('- title: '):
+            title = json.loads(line[len('- title: '):])
+        elif line.startswith('  poster: ') and title:
+            posters[title] = line[len('  poster: '):].strip().strip('"')
+    return posters
+
+
 def from_zip(source):
     archive = zipfile.ZipFile(source)
 
@@ -279,7 +290,7 @@ def from_zip(source):
         review = by_link.get(row['Letterboxd URI']) or by_day.get((name, row['Watched Date']), '')
         write_review(film, from_export(review) if review else '')
 
-    # marked as watched but never logged: listed with no date, under "Before 2020"
+    # marked as watched but never logged: listed with no date, under "Before Apr 2020"
     for row in rows('watched.csv'):
         year = int(row['Year'] or 0)
         if key(row['Name'], year) not in latest and not find(films, row['Name'], year):
@@ -292,12 +303,16 @@ def from_zip(source):
     chosen = [watched[link.strip()] for link in rows('profile.csv')[0]['Favorite Films'].split(',')
               if link.strip() in watched]
     if chosen:
+        posters = favourite_posters()
         lines = ['# Your Letterboxd top four, shown at the top of the films page. The daily',
-                 '# update cannot see them, so edit this by hand when they change.']
+                 '# update cannot see them, so edit this by hand when they change. "poster" is',
+                 '# the web address of a picture; without one the title is shown.']
         for row in chosen:
             lines += [f"- title: {json.dumps(row['Name'], ensure_ascii=False)}",
                       f"  year: {int(row['Year'] or 0)}",
                       f"  link: {json.dumps(row['Letterboxd URI'])}"]
+            if row['Name'] in posters:
+                lines.append(f"  poster: {json.dumps(posters[row['Name']])}")
         FAVOURITES.write_text('\n'.join(lines) + '\n', encoding='utf-8')
     print(f'export: {len(films)} films, {sum(f["review"] for f in films)} with a review, {len(chosen)} favourites')
 

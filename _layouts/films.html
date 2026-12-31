@@ -3,7 +3,7 @@ layout: default
 ---
 {%- comment -%}
   Films from Letterboxd: the four favourites, then every logged film, most
-  recently watched first, then "Before 2020": films marked as watched but
+  recently watched first, then "Before Apr 2020": films marked as watched but
   never logged, which have no date. Numbers run from the bottom up. The sidebar
   (hidden until the menu button is pressed) filters by year; the link above
   the list shows only the films with a review. The data is written by
@@ -16,16 +16,16 @@ layout: default
 {% assign undated = films | where_exp: "film", "film.watched == ''" %}
 {% assign years = dated | group_by_exp: "film", "film.watched | slice: 0, 4" %}
 <div class="page">
-  <aside class="sidebar" id="sidebar" aria-label="Timeline">
+  <aside class="sidebar" id="sidebar" aria-label="Films and reviews">
     {% include drawer-close.html %}
-    <h2>Timeline</h2>
+    <h2>Films &amp; reviews</h2>
     <ul class="year-filter sidebar-small">
       <li><button type="button" data-reading-year="all" aria-pressed="true">All</button></li>
       {% for year in years %}
       <li><button type="button" data-reading-year="{{ year.name }}" aria-pressed="false">{{ year.name }}</button> <span class="count">({{ year.items.size }})</span></li>
       {% endfor %}
       {% if undated.size > 0 %}
-      <li><button type="button" data-reading-year="before-2020" aria-pressed="false">Before 2020</button> <span class="count">({{ undated.size }})</span></li>
+      <li><button type="button" data-reading-year="before-2020" aria-pressed="false">&lt; 2020</button> <span class="count">({{ undated.size }})</span></li>
       {% endif %}
     </ul>
   </aside>
@@ -41,13 +41,12 @@ layout: default
       {% assign poster = favourite.poster | default: film.poster %}
       {% if film.review %}{% capture href %}{{ '/films/' | append: film.slug | append: '/' | relative_url }}{% endcapture %}{% else %}{% assign href = film.link | default: favourite.link %}{% endif %}
       <a class="favorite" href="{{ href }}" title="{{ favourite.title | escape }}">
-        {% if poster %}<img class="cover" src="{{ poster | relative_url }}" alt="Poster of {{ favourite.title | escape }}" loading="lazy">{% else %}<span class="cover cover-blank cover-name">{{ favourite.title | escape }}</span>{% endif %}
+        {% if poster %}<img class="cover" src="{% if poster contains '://' %}{{ poster }}{% else %}{{ poster | relative_url }}{% endif %}" alt="Poster of {{ favourite.title | escape }}" loading="lazy">{% else %}<span class="cover cover-blank cover-name">{{ favourite.title | escape }}</span>{% endif %}
       </a>
       {% endfor %}
     </div>
     {% endif %}
 
-    <h2 data-full-list>All films</h2>
     <p class="reading-count"><span data-film-count data-all="{{ films.size }} films">{{ films.size }} films</span> <span class="film-toggle-wrap">&middot; <button type="button" class="film-toggle" data-reviewed-toggle>See reviewed films only</button></span></p>
 
     <ul class="reading-list">
@@ -64,7 +63,7 @@ layout: default
 
     {% if undated.size > 0 %}
     <section data-row-group>
-      <h2>Before 2020</h2>
+      <h2>Before Apr 2020</h2>
       <ul class="reading-list">
         {% for film in undated %}
         <li class="reading-row film-row" data-year="before-2020"{% if film.review %} data-review{% endif %}>

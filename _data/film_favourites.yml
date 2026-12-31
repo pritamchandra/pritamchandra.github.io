@@ -1,14 +1,19 @@
 # Your Letterboxd top four, shown at the top of the films page. The daily
-# update cannot see them, so edit this by hand when they change.
+# update cannot see them, so edit this by hand when they change. "poster" is
+# the web address of a picture; without one the title is shown.
 - title: "The Lord of the Rings: The Fellowship of the Ring"
   year: 2001
   link: "https://boxd.it/2b5O"
+  poster: "https://upload.wikimedia.org/wikipedia/en/f/fb/Lord_Rings_Fellowship_Ring.jpg"
 - title: "About Love"
   year: 2019
   link: "https://boxd.it/muha"
+  poster: "https://media.themoviedb.org/t/p/w500/6YWuDY0FcHvkpsIVZYk1Nvxc64O.jpg"
 - title: "Salaam Bombay!"
   year: 1988
   link: "https://boxd.it/Qhi"
+  poster: "https://upload.wikimedia.org/wikipedia/en/3/33/Salaam_Bombay%21_poster.jpg"
 - title: "The Disciple"
   year: 2020
   link: "https://boxd.it/riwi"
+  poster: "https://upload.wikimedia.org/wikipedia/en/a/a5/The_Disciple_2020_poster.jpg"
