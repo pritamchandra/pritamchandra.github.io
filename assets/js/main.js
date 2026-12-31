@@ -86,7 +86,7 @@
     const links = all('.toc a');
     const fromHash = () => {
       const id = location.hash.slice(1);
-      return sections.some((s) => s.id === id) ? id : 'about';
+      return id === 'all' || sections.some((s) => s.id === id) ? id : 'about';
     };
     const mark = (id) => links.forEach((a) => a.classList.toggle('current', a.hash === '#' + id));
     const show = (id) => { root.dataset.tab = id; mark(id); };
@@ -111,6 +111,8 @@
     /* on wide screens the contents mark the section being read */
     if (window.IntersectionObserver) {
       const spy = new IntersectionObserver((entries) => {
+        /* under "All" on a phone the menu keeps "All" marked */
+        if (phone.matches && root.dataset.tab === 'all') return;
         entries.forEach((entry) => { if (entry.isIntersecting) mark(entry.target.id); });
       }, { rootMargin: '-15% 0px -70% 0px' });
       sections.forEach((s) => spy.observe(s));

@@ -55,7 +55,7 @@ design decisions are in this file's git history (before December 2026).
 - Home: opens with About only; the sidebar (Contents, then Links with CV first)
   and the sections appear with the menu button or the word "menu". No footer.
   Lists are numbered with the oldest as 1. On phones one section at a time,
-  About by default.
+  About by default, with an extra "All" entry (phones only) for everything.
   Text starts at 120% on wide screens and 110% on phones.
 - Blog home: two columns; posts always visible; only the sidebar (filter,
   Timeline, Tags) hides. Fish drawing (the second fish from the left swims the

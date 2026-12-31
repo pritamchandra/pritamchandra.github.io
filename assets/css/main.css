@@ -220,6 +220,7 @@ body.page-home{ --column-gap: calc(var(--ui) * 2.7); }
 .toc li{ margin-bottom: 1.05em; }
 .toc a{ display: block; transition: color .15s ease; }
 .toc a.current{ color: var(--text); }
+.toc .toc-all{ display: none; }           /* shown on phones only */
 .sidebar h2.links-heading{ margin-top: 2.6em; }
 .link-list li{ margin-bottom: .7em; }
 /* blog: timeline and tags; reading list: years */
@@ -512,8 +513,11 @@ sup[id^="fnref"]{ scroll-margin-top: calc(var(--bar-height) + 28px); }
   html:has(body.page-home), html:has(body.page-blog-home){ font-size: 110%; --size-step: 2; --ui: 14.4px; }
   html:has(body.page-tag){ font-size: 90%; --size-step: 0; --ui: 14.4px; }
 
-  .page{ grid-template-columns: minmax(0, 1fr); padding-left: calc(var(--ui) * 2.025); padding-right: calc(var(--ui) * 2.025); }
+  .page{ grid-template-columns: minmax(0, 1fr); padding-left: calc(var(--ui) * 3.04); padding-right: calc(var(--ui) * 3.04); }
+  .site-nav{ padding-left: calc(var(--ui) * 1.875); padding-right: calc(var(--ui) * 1.875); }
   .page > main{ grid-column: 1; max-width: 100%; }
+  /* a word too long for the line breaks instead of widening the page */
+  .prose{ overflow-wrap: break-word; }
   .page-blog-home .page > .intro{ grid-column: 1; }
   /* without JavaScript the sidebar stays in the page, above the text */
   html:not(.js) .sidebar, html:not(.js) .page > main{ grid-row: auto; }
@@ -521,7 +525,7 @@ sup[id^="fnref"]{ scroll-margin-top: calc(var(--bar-height) + 28px); }
   /* the sidebar becomes a slide-in menu */
   .js .sidebar{
     position: fixed; top: 0; bottom: 0; left: 0; z-index: 46;
-    width: min(300px, 84vw); max-height: none; padding: 1.1rem 1.25rem 2rem;
+    width: min(300px, 84vw); max-height: none; padding: calc(var(--bar-height) + .6rem) 1.875rem 2rem;
     background: var(--bg); border-right: 1px solid var(--border);
     transform: translateX(-100%); visibility: hidden;
     transition: transform .25s ease, visibility 0s .25s;
@@ -542,8 +546,11 @@ sup[id^="fnref"]{ scroll-margin-top: calc(var(--bar-height) + 28px); }
   .js[data-tab="preprints"] #preprints,
   .js[data-tab="teaching"] #teaching,
   .js[data-tab="notes"] #notes,
-  .js[data-tab="service"] #service{ display: block; }
-  .js .page-home main > section > h2{ margin-top: 0; }
+  .js[data-tab="service"] #service,
+  .js[data-tab="all"] .page-home main > section{ display: block; }
+  /* a section on its own starts at the top; under "All" they keep their spacing */
+  .js:not([data-tab="all"]) .page-home main > section > h2{ margin-top: 0; }
+  .js .toc .toc-all{ display: list-item; }
   .page-home .work-list{ text-align: left; }
 
   .meta-line, .share, .prose .hero-links{ font-size: .82rem; }
@@ -558,6 +565,6 @@ sup[id^="fnref"]{ scroll-margin-top: calc(var(--bar-height) + 28px); }
   :root{ --bar-em: min(1rem, 6.6vw); }
   .site-name .full{ display: none; }
   .site-name .short{ display: inline; }
-  .site-nav{ padding-left: calc(var(--ui) * .85); padding-right: calc(var(--ui) * .85); }
+  .site-nav{ padding-left: calc(var(--ui) * 1.275); padding-right: calc(var(--ui) * 1.275); }
   .site-nav-inner{ gap: calc(var(--bar-em) * .59); }
 }

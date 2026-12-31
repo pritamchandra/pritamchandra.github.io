@@ -29,7 +29,7 @@ script after every update, instead of pairing new pages with saved old ones. {%-
     {% if page.layout == "home" %}
     /* A link to a section opens it: as its own view on phones, with the
        sidebar on wider screens. */
-    var section = /^#(publications|preprints|teaching|notes|service)$/.exec(location.hash);
+    var section = /^#(publications|preprints|teaching|notes|service|all)$/.exec(location.hash);
     root.setAttribute('data-tab', section ? section[1] : 'about');
     if (section) root.classList.add('sidebar-open');
     {% endif %}

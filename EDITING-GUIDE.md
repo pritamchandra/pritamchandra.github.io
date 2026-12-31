@@ -64,7 +64,8 @@ the page.
 
 It opens showing only your About text. The menu button (or the word "menu" in
 your text) brings in the sidebar (Contents and Links) and the sections below.
-On a phone, the menu shows one section at a time.
+On a phone, the menu shows one section at a time, or everything together
+if you choose All.
 
 **About text.** Edit the paragraphs below the second `---` in `index.md`.
 Writing `[menu](#menu)` makes a word that opens the menu. `bhatia_link` in the
