@@ -16,9 +16,8 @@ layout: default
 {% assign undated = films | where_exp: "film", "film.watched == ''" %}
 {% assign years = dated | group_by_exp: "film", "film.watched | slice: 0, 4" %}
 <div class="page">
-  <aside class="sidebar" id="sidebar" aria-label="Films and reviews">
+  <aside class="sidebar" id="sidebar" aria-label="Films by year">
     {% include drawer-close.html %}
-    <h2>Films &amp; reviews</h2>
     <ul class="year-filter sidebar-small">
       <li><button type="button" data-reading-year="all" aria-pressed="true">All</button></li>
       {% for year in years %}
@@ -31,7 +30,7 @@ layout: default
   </aside>
 
   <main class="prose no-math" id="main">
-    <h1 class="visually-hidden">Films</h1>
+    <h1 class="visually-hidden">Film reviews</h1>
 
     {% if favourites.size > 0 %}
     <h2 class="favorites-label" data-full-list>Favorites</h2>

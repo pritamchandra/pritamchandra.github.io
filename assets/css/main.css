@@ -436,6 +436,7 @@ a.work-title{ color: var(--title); }
 .film-row .work-num{ width: 3ch; text-align: right; font-variant-numeric: tabular-nums; }
 .film-toggle{ appearance: none; border: 0; padding: 0; background: none; font: inherit; color: var(--link); cursor: pointer; }
 html:not(.js) .film-toggle-wrap{ display: none; }
+.page-films [data-row-group] h2{ font-weight: 400; font-style: italic; }   /* "Before Apr 2020" */
 /* a favourite without a poster shows its name instead */
 .cover-name{
   display: flex; align-items: center; justify-content: center; box-sizing: border-box; padding: .4em;
@@ -604,4 +605,6 @@ sup[id^="fnref"]{ scroll-margin-top: calc(var(--bar-height) + 28px); }
   .site-name .short{ display: inline; }
   .site-nav{ padding-left: calc(var(--ui) * .935); padding-right: calc(var(--ui) * .935); }
   .site-nav-inner{ gap: calc(var(--bar-em) * .59); }
+  /* the top bar's text link stops growing before it crowds the buttons */
+  .nav-link{ font-size: min(calc(var(--bar-em) * .86), 4.4vw); }
 }

@@ -1,5 +1,5 @@
 ---
 layout: films
-title: "Films"
+title: "Film reviews"
 description: "Films watched, with reviews."
 ---
