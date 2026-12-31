@@ -125,6 +125,8 @@ selectors in `main.css`.
   safe. A Markdown numbered list breaks if a step contains a block element;
   write that list in HTML.
 - **KaTeX** adds `class="tag"` to equation numbers: never style a bare `.tag`.
+  It inherits `text-transform` and letter spacing from the text around it, so
+  `.katex` resets both.
 - A broken KaTeX font doesn't error; delimiters just render at the wrong size.
   Keep all of `assets/vendor/katex/fonts/`.
 - **Wide equations:** centred when they fit, flush-left and scrolling when not
